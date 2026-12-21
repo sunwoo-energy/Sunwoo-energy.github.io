@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선우 에너지 | 태양광 설치 · 인버터 교체</title>
+<style>
+  /*
+    Look exploration:
+    1. An industrial solar inverter faceplate (brushed steel & amber LED status)
+    2. An architectural solar rooftop blueprint on clean white paper with navy grid lines
+    3. A sunlit modern solar engineering showcase: deep solar-panel navy (#0B1930) hero + crisp white technical spec sheets + warm sunlight gold (#F2B84B) actions.
+    Chosen: #3 — Sunlit Solar Engineering Showcase, matching the SW emblem and blog banners.
+  */
+  :root {
+    --navy: #0B1930;
+    --navy-2: #13284A;
+    --gold: #F2B84B;
+    --gold-deep: #D99B26;
+    --bg: #F6F8FB;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 25, 48, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(242, 184, 75, 0.22);
+    color: #fff;
+  }
+  .head-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .brand-txt strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand-txt span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--gold);
+  }
+  .head-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+    padding: 40px 0 46px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(11, 25, 48, 0.95) 38%, rgba(11, 25, 48, 0.65) 100%), url("hero-house.png") center/cover no-repeat;
+  }
+  .hero-in {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(242, 184, 75, 0.16);
+    border: 1px solid rgba(242, 184, 75, 0.5);
+    color: #FFE082;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero p {
+    font-size: 16px;
+    color: #CBD5E1;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .stat strong {
+    display: block;
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .stat span {
+    font-size: 12.5px;
+    color: #E2E8F0;
+  }
+
+  /* Sections */
+  section { padding: 40px 0; }
+  .sec-head {
+    margin-bottom: 22px;
+  }
+  .sec-head h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .sec-head p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #FEF3C7;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .card ul {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .card li::before {
+    content: "✓ ";
+    color: var(--gold-deep);
+    font-weight: 800;
+  }
+
+  /* Interactive estimator */
+  .calc-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 20px;
+    padding: 24px 20px;
+  }
+  .calc-box h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .calc-box .sub {
+    color: #CBD5E1;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .opt-group { margin-bottom: 16px; }
+  .opt-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    font-weight: 800;
+  }
+  .calc-result {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(242, 184, 75, 0.4);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .calc-result strong {
+    display: block;
+    font-size: 16px;
+    color: #FFE082;
+    margin-bottom: 6px;
+  }
+  .calc-result p {
+    font-size: 14px;
+    color: #E2E8F0;
+    margin-bottom: 14px;
+  }
+
+  /* Photo banner */
+  .showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .showcase img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+  .showcase-body {
+    padding: 20px;
+  }
+  .showcase-body h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .showcase-body p {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* Construction photo gallery */
+  .gal-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 20px 14px;
+    margin: 0 -20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gal-tabs::-webkit-scrollbar { display: none; }
+  .gal-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gal-tab:active { transform: scale(0.97); }
+  .gal-tab .cnt {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    background: #FEF3C7;
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .gal-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .gal-tab.active .cnt { background: var(--gold); color: var(--navy); }
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .g-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy);
+    cursor: pointer;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .g-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .g-card:active img { transform: scale(1.05); }
+  .g-card:active { opacity: 0.92; }
+  .g-chip {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--navy);
+    background: rgba(242, 184, 75, 0.95);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .gal-note {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Lightbox */
+  html.lb-open, html.lb-open body { overflow: hidden; }
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background: rgba(6, 12, 24, 0.97);
+    color: #fff;
+  }
+  .lb[hidden] { display: none; }
+  .lb-top {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px 18px;
+  }
+  .lb-count {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #CBD5E1;
+    letter-spacing: 0.02em;
+  }
+  .lb-close {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lb-close:active { background: rgba(255, 255, 255, 0.24); }
+  .lb-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    overflow: hidden;
+  }
+  .lb-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    background: var(--navy);
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(11, 25, 48, 0.72);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lb-nav:active { background: var(--gold); color: var(--navy); }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
+  .lb-info {
+    flex: 0 0 auto;
+    padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .lb-cat {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    background: var(--gold);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+  .lb-cap {
+    font-size: 14.5px;
+    color: #E2E8F0;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 600px) {
+    .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .g-chip { font-size: 11.5px; left: 8px; top: 8px; }
+  }
+  @media (min-width: 900px) {
+    .gal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .lb-prev { left: 24px; }
+    .lb-next { right: 24px; }
+    .lb-cap { font-size: 15.5px; }
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Bottom mobile sticky bar */
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: rgba(11, 25, 48, 0.96);
+    border-top: 1px solid rgba(242, 184, 75, 0.35);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .sticky-bar a {
+    flex: 1;
+    max-width: 240px;
+    min-height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14.5px;
+  }
+  .sb-call { background: var(--gold); color: var(--navy); }
+  .sb-blog { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+  @media (min-width: 760px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .showcase { grid-template-columns: 1.1fr 1fr; }
+    .showcase img { height: 100%; min-height: 280px; }
+    .sticky-bar { display: none; }
+    body { padding-bottom: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div class="brand">
+      <img src="emblem.png" alt="선우 에너지 로고">
+      <div class="brand-txt">
+        <strong>선우 에너지</strong>
+        <span>강원 · 전국 태양광 시공 · 인버터 교체</span>
+      </div>
+    </div>
+    <a class="head-call" href="tel:010-4578-8179">📞 010-4578-8179</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge-pill">☀️ 원주 · 횡성 · 강원도 전지역 &amp; 전국 출장</span>
+      <h1>전기요금 줄이는 <em>태양광 설치</em><br>믿고 맡기는 <em>인버터 교체</em></h1>
+      <p>주택용 3kW·5kW부터 공장·축사 지붕형 20kW+, 단종·고장 난 노후 인버터 1:1 교체까지 선우 에너지 박팀장이 현장에 맞춰 직접 시공합니다.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="tel:010-4578-8179">전화 상담 010-4578-8179</a>
+        <a class="btn-ghost" href="#check">간편 조건 확인하기</a>
+        <a class="btn-ghost" href="#gallery">시공 사진 보기</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>3kW · 5kW · 20kW+</strong>
+          <span>주택·공장 맞춤 설계</span>
+        </div>
+        <div class="stat">
+          <strong>1:1 호환 교체</strong>
+          <span>단종·고장 인버터 진단</span>
+        </div>
+        <div class="stat">
+          <strong>강원 · 전국 출장</strong>
+          <span>신속한 현장 점검</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>선우 에너지 주요 시공 분야</h2>
+      <p>신규 설치부터 기존 설비 사후관리까지 한 번에 해결합니다.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="card-tag">주택용 인기</span>
+        <h3>주택 태양광 3kW · 5kW</h3>
+        <p>여름·겨울 냉난방 누진 구간 부담을 줄여주는 가정용 맞춤 태양광입니다.</p>
+        <ul>
+          <li>월평균 300~400kWh 발전 (3kW 기준)</li>
+          <li>월 약 7~9만 원 전기요금 절감 효과</li>
+          <li>지붕·옥상 하중 및 음영 맞춤 배치</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="card-tag">핵심 전문</span>
+        <h3>노후 · 단종 인버터 교체</h3>
+        <p>제조사가 철수했거나 에러코드가 반복되는 인버터를 정확히 진단해 교체합니다.</p>
+        <ul>
+          <li>에러코드 사진만 보내주셔도 1차 진단</li>
+          <li>구형 설비와 호환되는 1:1 교체 시공</li>
+          <li>절연저항·배선·차단기 안전 점검 포함</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="card-tag">상업 · 공장</span>
+        <h3>공장 · 축사 지붕형 태양광</h3>
+        <p>2027년 보조금·고정가격 계약 확대에 맞춰 유휴 지붕을 수익 자산으로 바꿉니다.</p>
+        <ul>
+          <li>20kW ~ 중대형 지붕 설비 설계·시공</li>
+          <li>자가소비 및 잉여전력 판매 구조 검토</li>
+          <li>지역 적설·풍하중 고려한 구조물 시공</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top: 10px;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>실제 시공 사진 갤러리</h2>
+      <p>선우 에너지가 직접 시공한 주택·공장 태양광과 인버터 교체 현장을 사진으로 모았습니다.</p>
+    </div>
+    <div class="gal-tabs" id="gal-tabs" role="tablist" aria-label="시공 사례 분류"></div>
+    <div class="gal-grid" id="gal-grid"></div>
+    <p class="gal-note">사진을 누르면 크게 볼 수 있고, 좌우로 넘겨 다음 사진으로 이동할 수 있습니다.</p>
+  </div>
+</section>
+
+<section id="check" style="padding-top: 10px;">
+  <div class="wrap">
+    <div class="calc-box">
+      <h2>우리 집·현장에 맞는 상담 포인트 확인</h2>
+      <p class="sub">해당하는 항목을 눌러보시면 전화 전 체크사항을 바로 정리해 드립니다.</p>
+
+      <div class="opt-group">
+        <span class="opt-label">1. 어떤 작업이 필요하신가요?</span>
+        <div class="chips" id="service-chips">
+          <button type="button" class="chip active" data-val="home3">주택 태양광 3kW</button>
+          <button type="button" class="chip" data-val="home5">주택 태양광 5kW</button>
+          <button type="button" class="chip" data-val="inv">노후 인버터 교체·수리</button>
+          <button type="button" class="chip" data-val="biz">공장·축사 지붕형(20kW+)</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">2. 설치(점검) 지역</span>
+        <div class="chips" id="region-chips">
+          <button type="button" class="chip active" data-val="강원(원주·횡성 등)">원주 · 횡성 · 강원도</button>
+          <button type="button" class="chip" data-val="기타 전국">기타 전국 지역</button>
+        </div>
+      </div>
+
+      <div class="calc-result" id="calc-result">
+        <strong>주택 태양광 3kW · 강원(원주·횡성 등) 안내</strong>
+        <p>4인 가구 기준 월 300~400kWh 발전으로 월 7~9만 원 전기요금 절감이 가능해요. 지붕 재질(슬라브·징크·기와)만 알려주시면 바로 견적 상담해 드립니다.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="tel:010-4578-8179">박팀장에게 바로 전화하기</a>
+          <a class="btn-ghost" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">시공 사례 블로그 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="showcase">
+      <img src="factory.png" alt="상업용 지붕 태양광 시공 사례">
+      <div class="showcase-body">
+        <span class="card-tag">시공 사례 · 블로그 연동</span>
+        <h3>실제 시공 현장과 소식은 블로그에서 확인하세요</h3>
+        <p>원주·횡성·강원도 전지역 인버터 교체 현장 사진과 2027년 태양광 지원사업 소식을 네이버 블로그에 꾸준히 올리고 있습니다.</p>
+        <a class="btn-primary" style="background: var(--navy); color: #fff;" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">선우 에너지 네이버 블로그 열기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>선우 에너지 (태양광시공팀 박팀장)</strong><br>
+    상담·출장 문의 : 010-4578-8179 · 강원도 전지역 및 전국 시공<br>
+    © SUNWOO ENERGY
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="시공 사진 크게 보기">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count">1 / 1</span>
+    <button type="button" class="lb-close" id="lb-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="이전 사진">‹</button>
+    <img class="lb-img" id="lb-img" alt="">
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="다음 사진">›</button>
+  </div>
+  <div class="lb-info">
+    <span class="lb-cat" id="lb-cat"></span>
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <a class="sb-call" href="tel:010-4578-8179">📞 전화 상담</a>
+  <a class="sb-blog" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">📝 블로그 보기</a>
+</div>
+
+<script>const GALLERY_CATS = [
+  { key: "all", label: "전체" },
+  { key: "house", label: "주택·지붕형" },
+  { key: "factory", label: "공장·창고형" },
+  { key: "equip", label: "인버터·안전설비" }
+];
+const GALLERY_CAT_NAMES = { house: "주택·지붕형", factory: "공장·창고형", equip: "인버터·안전설비" };
+const GALLERY = [
+  { f: "sunwoo-wm-1.jpg", c: "house", t: "강판 지붕 밀착 시공", d: "회색 강판 지붕 위 패널 밀착 시공, 도심 전경" },
+  { f: "sunwoo-wm-2.jpg", c: "house", t: "강판 지붕 밀착 시공", d: "지붕 능선을 따라 밀착 배열, 뒤편 야산과 마을" },
+  { f: "sunwoo-wm-3.jpg", c: "house", t: "강판 지붕 밀착 시공", d: "도심 방향으로 펼쳐진 강판 지붕 패널" },
+  { f: "sunwoo-wm-4.jpg", c: "house", t: "강판 지붕 밀착 시공", d: "패널 표면과 지붕 고정 상태 근접 촬영" },
+  { f: "sunwoo-wm-5.jpg", c: "house", t: "파란 칼라강판 지붕 경사 구조물", d: "지붕 위 각도 조절 구조물 골조 설치 모습" },
+  { f: "sunwoo-wm-6.jpg", c: "house", t: "파란 칼라강판 지붕 경사 구조물", d: "파란 강판 지붕 위 경사 구조물 패널 설치 완료" },
+  { f: "sunwoo-wm-b2-1.jpg", c: "house", t: "도심 주택 징크 지붕", d: "고층 아파트와 도로가 보이는 도심 주택 지붕" },
+  { f: "sunwoo-wm-b2-2.jpg", c: "house", t: "도심 주택 옥상 구조물", d: "옥상 벽면에 고정한 경사 구조물" },
+  { f: "sunwoo-wm-b2-3.jpg", c: "house", t: "도심 징크 지붕", d: "도로변 건물 옆 징크 지붕 밀착 시공" },
+  { f: "sunwoo-wm-b2-4.jpg", c: "house", t: "도심 주택 옥상 구조물", d: "옥상 바닥 위 경사 구조물 설치" },
+  { f: "sunwoo-wm-b2-5.jpg", c: "house", t: "아스팔트 슁글 지붕 구조물", d: "빨간 아스팔트 슁글 지붕 위 1단 경사 구조물" },
+  { f: "sunwoo-wm-b2-6.jpg", c: "house", t: "아스팔트 슁글 지붕 구조물", d: "드론으로 내려다본 건물 전체와 지붕 패널" },
+  { f: "sunwoo-wm-b2-7.jpg", c: "house", t: "아스팔트 슁글 지붕 구조물", d: "집 정면에서 본 지붕 위 구조물" },
+  { f: "sunwoo-wm-b2-8.jpg", c: "house", t: "아스팔트 슁글 지붕 구조물", d: "마당 쪽에서 바라본 지붕 구조물과 패널" },
+  { f: "sunwoo-wm-b3-1.jpg", c: "house", t: "금속기와 지붕 밀착 시공", d: "갈색 금속기와 지붕 위 밀착 시공, 도심 아파트 배경" },
+  { f: "sunwoo-wm-b3-2.jpg", c: "house", t: "금속기와 지붕 밀착 시공", d: "맑은 하늘 아래 금속기와 지붕 패널" },
+  { f: "sunwoo-wm-b3-5.jpg", c: "house", t: "금속기와 지붕 시공", d: "빨간 금속기와 지붕 위 경사 시공" },
+  { f: "sunwoo-wm-b3-7.jpg", c: "house", t: "금속기와 지붕 시공", d: "빨간 금속기와 지붕 위 구조물, 측면 구도" },
+  { f: "sunwoo-wm-b3-8.jpg", c: "house", t: "금속기와 지붕 시공", d: "지붕면을 따라 내려다본 세로 구도" },
+  { f: "sunwoo-wm-b4-9.jpg", c: "house", t: "녹색 방수 슬래브 옥상", d: "옥상 슬래브 위 구조물형 태양광" },
+  { f: "sunwoo-wm-b4-10.jpg", c: "house", t: "녹색 방수 슬래브 옥상", d: "상공에서 내려다본 옥상 패널과 구조물" },
+  { f: "sunwoo-wm-b4-11.jpg", c: "house", t: "파란 지붕 전원주택", d: "드론 항공 촬영, 파란 지붕과 태양광 패널" },
+  { f: "sunwoo-wm-b4-12.jpg", c: "house", t: "파란 지붕 전원주택", d: "지붕 위 패널과 뒤편 텃밭 항공 샷" },
+  { f: "sunwoo-wm-b7-1.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "이웃 건물이 빼곡한 도심 옥상 현장" },
+  { f: "sunwoo-wm-b7-2.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "옥상 슬래브 위 경사 구조물" },
+  { f: "sunwoo-wm-b7-3.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "위에서 내려다본 옥상 패널 배치" },
+  { f: "sunwoo-wm-b7-4.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "옥상 단면과 구조물 프레임" },
+  { f: "sunwoo-wm-b7-5.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "이웃 지붕 사이 옥상에 설치한 구조물" },
+  { f: "sunwoo-wm-b7-6.jpg", c: "house", t: "도심 주택 옥상 3kW 구조물형", d: "공중에서 바라본 옥상 구조물과 옆 건물" },
+  { f: "sunwoo-wm-b8-5.jpg", c: "house", t: "아스팔트 슁글 지붕", d: "노을 무렵 지붕 능선과 패널" },
+  { f: "sunwoo-wm-b8-6.jpg", c: "house", t: "아스팔트 슁글 지붕", d: "일몰 역광을 받은 지붕 위 패널" },
+  { f: "sunwoo-wm-b8-7.jpg", c: "house", t: "아스팔트 슁글 지붕", d: "해 질 녘 아스팔트 슁글 지붕 현장" },
+  { f: "sunwoo-wm-b8-8.jpg", c: "house", t: "아스팔트 슁글 지붕", d: "일몰 하늘 아래 길게 이어진 지붕 패널" },
+  { f: "sunwoo-wm-b3-3.jpg", c: "factory", t: "파란 칼라강판 창고 지붕", d: "창고 지붕면에 밀착 시공" },
+  { f: "sunwoo-wm-b3-4.jpg", c: "factory", t: "파란 칼라강판 창고 지붕", d: "앞마당에서 올려다본 창고 지붕 패널" },
+  { f: "sunwoo-wm-b3-6.jpg", c: "factory", t: "파란 칼라강판 창고 지붕", d: "작업장 건물 옆 창고 지붕 시공" },
+  { f: "sunwoo-wm-b4-1.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "드론으로 내려다본 두 동 공장 지붕" },
+  { f: "sunwoo-wm-b4-2.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "세로 구도로 담은 공장 두 동과 지붕 패널" },
+  { f: "sunwoo-wm-b4-3.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "앞쪽 공장 동 지붕 전체" },
+  { f: "sunwoo-wm-b4-4.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "주차장 쪽에서 본 공장 지붕형" },
+  { f: "sunwoo-wm-b4-5.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "두 동 지붕에 나란히 설치된 패널" },
+  { f: "sunwoo-wm-b4-6.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "겨울 들판 너머 공장 항공 샷" },
+  { f: "sunwoo-wm-b4-7.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "두 동 지붕과 뒤편 야산" },
+  { f: "sunwoo-wm-b4-8.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "정면 상공에서 본 공장 두 동" },
+  { f: "sunwoo-wm-b6-1.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "드론 상공에서 본 공장 지붕 전체" },
+  { f: "sunwoo-wm-b6-2.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "옆 동과 마을 방향을 함께 담은 항공 샷" },
+  { f: "sunwoo-wm-b6-3.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "두 동 지붕 패널 클로즈업" },
+  { f: "sunwoo-wm-b6-4.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "뒤편 공장 건물과 함께 본 전경" },
+  { f: "sunwoo-wm-b6-5.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "정면 상공에서 본 지붕 배치" },
+  { f: "sunwoo-wm-b6-6.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "측면에서 담은 드론 샷" },
+  { f: "sunwoo-wm-b6-10.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "두 동 지붕 정면 항공 샷" },
+  { f: "sunwoo-wm-b6-11.jpg", c: "factory", t: "공장 2개 동 지붕형", d: "창고 건물과 함께 담은 공장 전경" },
+  { f: "sunwoo-wm-b9-1.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "공장 판넬 지붕 위 구조물형 설치 전경" },
+  { f: "sunwoo-wm-b9-2.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "뒤편 하우스와 공장 건물" },
+  { f: "sunwoo-wm-b9-3.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "공장 앞동 지붕의 경사 구조물" },
+  { f: "sunwoo-wm-b9-4.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "위에서 본 판넬 지붕 패널 배치" },
+  { f: "sunwoo-wm-b9-5.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "정면에서 본 공장 지붕형" },
+  { f: "sunwoo-wm-b9-6.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "옆면에서 본 공장 지붕과 패널" },
+  { f: "sunwoo-wm-b9-7.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "공장 앞마당과 지붕 패널" },
+  { f: "sunwoo-wm-b9-8.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "드론으로 내려다본 공장 지붕" },
+  { f: "sunwoo-wm-b9-9.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "상공에서 본 지붕 패널과 주변" },
+  { f: "sunwoo-wm-b9-10.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "지붕 위 지지 프레임 하부 근접" },
+  { f: "sunwoo-wm-b9-11.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "지붕 판넬과 프레임 연결부 근접" },
+  { f: "sunwoo-wm-b9-12.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "무타공 클램프 체결 상태 근접" },
+  { f: "sunwoo-wm-b9-13.jpg", c: "factory", t: "판넬 지붕 무타공 클램프", d: "구조물 기둥 하단 클램프 연결부" },
+  { f: "sunwoo-wm-b5-2.jpg", c: "equip", t: "인버터 교체 비포·애프터", d: "교체 전 · 벨츠(Veltz) 인버터, 빨간 Fault 점검등" },
+  { f: "sunwoo-wm-b5-3.jpg", c: "equip", t: "인버터 교체 비포·애프터", d: "접속반 배선 정리, 인버터 교체 작업 중" },
+  { f: "sunwoo-wm-b5-1.jpg", c: "equip", t: "인버터 교체 비포·애프터", d: "교체 후 · 솔라이저(SOLAIZER) 인버터, 초록 발전 표시등" },
+  { f: "sunwoo-wm-b6-7.jpg", c: "equip", t: "옥상 점검용 안전사다리", d: "건물 사이 옥상 점검용 안전사다리 설치" },
+  { f: "sunwoo-wm-b6-8.jpg", c: "equip", t: "인버터 안전펜스", d: "인버터·분전함 주변 녹색 안전펜스 정면" },
+  { f: "sunwoo-wm-b6-9.jpg", c: "equip", t: "인버터 안전펜스", d: "인버터 안전펜스 측면 모습" },
+  { f: "sunwoo-wm-b8-1.jpg", c: "equip", t: "계량기·분전반", d: "전력량계(계량기) 설치 상태" },
+  { f: "sunwoo-wm-b8-2.jpg", c: "equip", t: "계량기·분전반", d: "분전반 내부 차단기 배선 정리" },
+  { f: "sunwoo-wm-b8-3.jpg", c: "equip", t: "솔라이저 인버터", d: "솔라이저(SOLAIZER) 인버터 정면" },
+  { f: "sunwoo-wm-b8-4.jpg", c: "equip", t: "솔라이저 인버터", d: "솔라이저(SOLAIZER) 인버터 표시창" },
+  { f: "sunwoo-wm-b9-14.jpg", c: "equip", t: "HD현대 인버터 안전펜스", d: "HD현대 인버터 주변 안전펜스 설치" }
+];
+
+(function () {
+  const tabsEl = document.getElementById("gal-tabs");
+  const gridEl = document.getElementById("gal-grid");
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCount = document.getElementById("lb-count");
+  const lbCat = document.getElementById("lb-cat");
+  const lbCap = document.getElementById("lb-cap");
+  let curCat = "all";
+  let curList = [];
+  let lbPos = 0;
+  let lastFocus = null;
+
+  function catCount(key) {
+    return key === "all" ? GALLERY.length : GALLERY.filter(p => p.c === key).length;
+  }
+
+  GALLERY_CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "gal-tab";
+    b.dataset.cat = c.key;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", "false");
+    const label = document.createElement("span");
+    label.textContent = c.label;
+    const cnt = document.createElement("span");
+    cnt.className = "cnt";
+    cnt.textContent = String(catCount(c.key));
+    b.appendChild(label);
+    b.appendChild(cnt);
+    b.addEventListener("click", () => applyFilter(c.key));
+    tabsEl.appendChild(b);
+  });
+
+  function applyFilter(key) {
+    curCat = key;
+    tabsEl.querySelectorAll(".gal-tab").forEach(b => {
+      const on = b.dataset.cat === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    curList = [];
+    GALLERY.forEach((p, i) => { if (key === "all" || p.c === key) curList.push(i); });
+    const frag = document.createDocumentFragment();
+    curList.forEach(i => {
+      const p = GALLERY[i];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "g-card";
+      card.dataset.idx = String(i);
+      card.setAttribute("aria-label", GALLERY_CAT_NAMES[p.c] + " — " + p.t + ": " + p.d + " (크게 보기)");
+      const img = document.createElement("img");
+      img.src = "gallery/" + p.f;
+      img.alt = GALLERY_CAT_NAMES[p.c] + " — " + p.t;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 1000;
+      img.height = 750;
+      const chip = document.createElement("span");
+      chip.className = "g-chip";
+      chip.textContent = GALLERY_CAT_NAMES[p.c];
+      card.appendChild(img);
+      card.appendChild(chip);
+      card.addEventListener("click", () => openLb(i));
+      frag.appendChild(card);
+    });
+    gridEl.replaceChildren(frag);
+  }
+
+  function showLb(pos) {
+    if (!curList.length) return;
+    lbPos = (pos % curList.length + curList.length) % curList.length;
+    const p = GALLERY[curList[lbPos]];
+    lbImg.src = "gallery/" + p.f;
+    lbImg.alt = GALLERY_CAT_NAMES[p.c] + " — " + p.t + ": " + p.d;
+    lbCount.textContent = (lbPos + 1) + " / " + curList.length;
+    lbCat.textContent = GALLERY_CAT_NAMES[p.c];
+    lbCap.textContent = p.t + " — " + p.d;
+  }
+
+  function openLb(globalIdx) {
+    const pos = curList.indexOf(globalIdx);
+    if (pos < 0) return;
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.documentElement.classList.add("lb-open");
+    showLb(pos);
+    document.getElementById("lb-close").focus({ preventScroll: true });
+  }
+
+  function closeLb() {
+    lb.hidden = true;
+    document.documentElement.classList.remove("lb-open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+  }
+
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", e => { e.stopPropagation(); showLb(lbPos - 1); });
+  document.getElementById("lb-next").addEventListener("click", e => { e.stopPropagation(); showLb(lbPos + 1); });
+  lb.addEventListener("click", e => {
+    if (e.target === lb || e.target === document.getElementById("lb-stage")) closeLb();
+  });
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") showLb(lbPos - 1);
+    else if (e.key === "ArrowRight") showLb(lbPos + 1);
+  });
+
+  const stage = document.getElementById("lb-stage");
+  let touchX = 0, touchY = 0, touchT = 0;
+  stage.addEventListener("touchstart", e => {
+    const t = e.changedTouches[0];
+    touchX = t.clientX; touchY = t.clientY; touchT = Date.now();
+  }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX, dy = t.clientY - touchY;
+    if (Date.now() - touchT < 600 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      showLb(lbPos + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  applyFilter("all");
+})();
+</script>
+
+<script>
+  const infoMap = {
+    home3: {
+      title: "주택 태양광 3kW",
+      desc: "4인 가구 기준 월 300~400kWh 발전으로 월 7~9만 원 전기요금 절감이 가능해요. 지붕 재질(슬라브·징크·기와)만 알려주시면 바로 견적 상담해 드립니다."
+    },
+    home5: {
+      title: "주택 태양광 5kW",
+      desc: "전기차 충전이나 난방기·가전 사용량이 많은 단독주택에 추천드려요. 넉넉한 발전량으로 누진세 걱정을 크게 덜 수 있습니다."
+    },
+    inv: {
+      title: "노후 인버터 교체 · 수리",
+      desc: "인버터 화면에 뜬 에러코드나 제조사 명판 사진을 찍어 문자로 보내주시면 원격으로 1차 확인 후 1:1 호환 교체 견적을 바로 안내해 드려요."
+    },
+    biz: {
+      title: "공장 · 축사 지붕형(20kW+)",
+      desc: "2027년 건물·산단 태양광 금융지원 확대 및 20년 고정가격 계약 제도에 맞춰 지붕 구조·한전 계통 여건까지 꼼꼼히 검토해 드립니다."
+    }
+  };
+
+  let curService = "home3";
+  let curRegion = "강원(원주·횡성 등)";
+
+  function render() {
+    const item = infoMap[curService];
+    const box = document.getElementById("calc-result");
+    box.querySelector("strong").textContent = `${item.title} · ${curRegion} 안내`;
+    box.querySelector("p").textContent = item.desc;
+  }
+
+  document.querySelectorAll("#service-chips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#service-chips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curService = btn.dataset.val;
+      render();
+    });
+  });
+
+  document.querySelectorAll("#region-chips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#region-chips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curRegion = btn.dataset.val;
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
