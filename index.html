@@ -168,6 +168,7 @@
     aspect-ratio: 4 / 3;
     height: auto;
     object-fit: cover;
+    object-position: 95% 50%;
     display: block;
     border-radius: 20px;
     border: 1px solid var(--line);
@@ -724,12 +725,17 @@
   @media (min-width: 760px) {
     .hero { padding: 58px 0 58px; }
     .hero-in { grid-template-columns: 1.05fr 0.95fr; gap: 38px; }
-    .hero-media img { aspect-ratio: 4 / 3.1; }
+    .hero-media img { aspect-ratio: 4 / 3; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .showcase { grid-template-columns: 1.05fr 1fr; }
     .showcase img { height: 100%; min-height: 280px; }
     .sticky-bar { display: none; }
     body { padding-bottom: 20px; }
+  }
+  /* Wide desktop: give the hero photo a larger column and a wider 16:10 frame */
+  @media (min-width: 1150px) {
+    .hero-in { max-width: 1180px; grid-template-columns: 1fr 1.12fr; gap: 36px; }
+    .hero-media img { aspect-ratio: 16 / 10; border-radius: 24px; }
   }
 </style>
 </head>
@@ -775,7 +781,7 @@
       </div>
     </div>
     <div class="hero-media">
-      <img src="hero-house.png" alt="주택 지붕 태양광 시공 사례">
+      <img src="gallery/sunwoo-wm-b6-1.jpg" alt="공장 2개 동 지붕형 태양광 드론 시공 사례">
     </div>
   </div>
 </section>
