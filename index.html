@@ -949,7 +949,6 @@
 </div>
 
 <script>const GALLERY_CATS = [
-  { key: "all", label: "전체" },
   { key: "house", label: "주택·지붕형" },
   { key: "factory", label: "공장·창고형" },
   { key: "equip", label: "인버터·안전설비" }
@@ -1175,14 +1174,14 @@ const GALLERY = [
   const lbCount = document.getElementById("lb-count");
   const lbCat = document.getElementById("lb-cat");
   const lbCap = document.getElementById("lb-cap");
-  let curCat = "all";
+  let curCat = "house";
   let curList = [];
   let shownCount = 0;
   let lbPos = 0;
   let lastFocus = null;
 
   function catCount(key) {
-    return key === "all" ? GALLERY.length : GALLERY.filter(p => p.c === key).length;
+    return GALLERY.filter(p => p.c === key).length;
   }
 
   GALLERY_CATS.forEach(c => {
@@ -1263,7 +1262,7 @@ const GALLERY = [
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     curList = [];
-    GALLERY.forEach((p, i) => { if (key === "all" || p.c === key) curList.push(i); });
+    GALLERY.forEach((p, i) => { if (p.c === key) curList.push(i); });
     gridEl.replaceChildren();
     shownCount = 0;
     appendCards(0, PAGE_SIZE);
@@ -1323,7 +1322,7 @@ const GALLERY = [
     }
   }, { passive: true });
 
-  applyFilter("all");
+  applyFilter("house");
 })();
 </script>
 
