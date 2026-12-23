@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
 <title>선우 에너지 | 태양광 설치 · 인버터 교체</title>
 <meta name="google-site-verification" content="3sxGM_eW8oNJGZouHKToxYIzfu2O00QiutGZc3qJZgA" />
 <meta name="naver-site-verification" content="7fd8430a391fb51ec2db9c163f9abcbc10caea43" />
@@ -17,34 +18,40 @@
 <meta property="og:image" content="https://sunwoo-energy.github.io/emblem.png">
 <style>
   /*
-    Look exploration:
-    1. An industrial solar inverter faceplate (brushed steel & amber LED status)
-    2. An architectural solar rooftop blueprint on clean white paper with navy grid lines
-    3. A sunlit modern solar engineering showcase: deep solar-panel navy (#0B1930) hero + crisp white technical spec sheets + warm sunlight gold (#F2B84B) actions.
-    Chosen: #3 — Sunlit Solar Engineering Showcase, matching the SW emblem and blog banners.
+    Look: Clean White Minimal — matched to the Naver blog PC home title
+    (white paper, deep navy typography, gold/amber accents, thin slate borders).
+    Structure, content, gallery (114), estimator (#check), tel links and lightbox unchanged.
   */
   :root {
-    --navy: #0B1930;
-    --navy-2: #13284A;
-    --gold: #F2B84B;
-    --gold-deep: #D99B26;
-    --bg: #F6F8FB;
+    --navy: #0F1B33;
+    --navy-2: #1B2D52;
+    --gold: #D97706;
+    --gold-strong: #C26A0C;
+    --gold-deep: #B45309;
+    --gold-bright: #F59E0B;
+    --bg: #FFFFFF;
+    --bg-alt: #F8FAFC;
     --surface: #FFFFFF;
-    --ink: #0F172A;
+    --ink: #0F1B33;
+    --body: #334155;
     --muted: #475569;
     --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+    --shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 8px 24px rgba(15, 27, 51, 0.05);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
-    color: var(--ink);
-    line-height: 1.55;
+    color: var(--body);
+    line-height: 1.6;
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
     -webkit-font-smoothing: antialiased;
   }
+  ::selection { background: #FDE68A; color: var(--navy); }
   a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .wrap {
     width: 100%;
@@ -53,14 +60,16 @@
     padding: 0 20px;
   }
 
-  /* Header */
+  /* Header — clean white bar with hairline border */
   header {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: var(--navy);
-    border-bottom: 1px solid rgba(242, 184, 75, 0.22);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: saturate(1.2) blur(8px);
+    backdrop-filter: saturate(1.2) blur(8px);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
   }
   .head-in {
     display: flex;
@@ -86,6 +95,7 @@
     background: #fff;
     object-fit: cover;
     flex-shrink: 0;
+    box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(15, 27, 51, 0.08);
   }
   .brand-txt {
     flex: 1 1 auto;
@@ -97,6 +107,7 @@
     font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    color: var(--navy);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -104,9 +115,10 @@
   .brand-txt span {
     display: block;
     font-size: 11.5px;
+    font-weight: 600;
     line-height: 1.3;
     word-break: keep-all;
-    color: var(--gold);
+    color: var(--gold-deep);
   }
   .head-call {
     flex: 0 0 auto;
@@ -114,15 +126,18 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--gold);
-    color: var(--navy);
+    background: var(--navy);
+    color: #fff;
     font-weight: 800;
     font-size: 14px;
     padding: 10px 14px;
     border-radius: 999px;
     white-space: nowrap;
     min-height: 44px;
+    border: 1px solid var(--navy);
+    box-shadow: 0 4px 12px rgba(15, 27, 51, 0.14);
   }
+  .head-call:active { background: var(--navy-2); }
 
   @media (max-width: 400px) {
     .wrap { padding: 0 14px; }
@@ -131,34 +146,41 @@
     .head-call { font-size: 13px; padding: 8px 12px; }
   }
 
-  /* Hero */
+  /* Hero — white title block + framed photo, like the blog PC home title */
   .hero {
     position: relative;
-    background: var(--navy);
-    color: #fff;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    color: var(--ink);
     overflow: hidden;
-    padding: 40px 0 46px;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, rgba(11, 25, 48, 0.95) 38%, rgba(11, 25, 48, 0.65) 100%), url("hero-house.png") center/cover no-repeat;
+    padding: 44px 0 50px;
   }
   .hero-in {
     position: relative;
     z-index: 2;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
     align-items: center;
+  }
+  .hero-media { min-width: 0; }
+  .hero-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px rgba(15, 27, 51, 0.10);
+    background: #EFF3F8;
   }
   .badge-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(242, 184, 75, 0.16);
-    border: 1px solid rgba(242, 184, 75, 0.5);
-    color: #FFE082;
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    color: var(--gold-deep);
     font-size: 13px;
     font-weight: 700;
     padding: 6px 12px;
@@ -170,15 +192,17 @@
     line-height: 1.24;
     font-weight: 800;
     letter-spacing: -0.03em;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 14px;
   }
   .hero h1 em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-strong);
   }
   .hero p {
     font-size: 16px;
-    color: #CBD5E1;
+    color: var(--body);
     max-width: 560px;
     margin-bottom: 24px;
   }
@@ -194,13 +218,23 @@
     min-height: 48px;
     padding: 0 22px;
     border-radius: 12px;
-    background: var(--gold);
+    background: var(--gold-bright);
     color: var(--navy);
     font-weight: 800;
     font-size: 15px;
-    border: none;
+    border: 1px solid #E58E09;
     cursor: pointer;
+    box-shadow: 0 1px 2px rgba(180, 83, 9, 0.18), 0 6px 16px rgba(245, 158, 11, 0.20);
+    transition: background 0.15s ease, transform 0.15s ease;
   }
+  .btn-primary:active { background: #E58E09; transform: translateY(1px); }
+  .btn-navy {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.16), 0 6px 16px rgba(15, 27, 51, 0.16);
+  }
+  .btn-navy:active { background: var(--navy-2); }
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -208,13 +242,16 @@
     min-height: 48px;
     padding: 0 18px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #fff;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
     font-weight: 700;
     font-size: 15px;
     cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
+    transition: background 0.15s ease;
   }
+  .btn-ghost:active { background: #F1F5F9; }
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -222,25 +259,34 @@
     margin-top: 26px;
   }
   .stat {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 12px;
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
   }
   .stat strong {
     display: block;
-    color: var(--gold);
-    font-size: 16px;
+    color: var(--navy);
+    font-size: 15.5px;
     font-weight: 800;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
   }
   .stat span {
     font-size: 12.5px;
-    color: #E2E8F0;
+    color: var(--muted);
+    word-break: keep-all;
   }
 
-  /* Sections */
-  section { padding: 40px 0; }
+  /* Sections — white / #f8fafc alternation */
+  section { padding: 48px 0; }
   section[id] { scroll-margin-top: 84px; }
+  section.alt {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
   .sec-head {
     margin-bottom: 22px;
   }
@@ -248,6 +294,8 @@
     font-size: 24px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 6px;
   }
   .sec-head p {
@@ -264,15 +312,16 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    padding: 22px;
+    box-shadow: var(--shadow);
   }
   .card-tag {
     display: inline-block;
     font-size: 12px;
     font-weight: 800;
-    color: var(--navy);
-    background: #FEF3C7;
+    color: var(--gold-deep);
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
     padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -280,6 +329,8 @@
   .card h3 {
     font-size: 19px;
     font-weight: 800;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 8px;
   }
   .card p {
@@ -292,7 +343,7 @@
     display: grid;
     gap: 6px;
     font-size: 14px;
-    color: var(--ink);
+    color: var(--body);
   }
   .card li::before {
     content: "✓ ";
@@ -300,20 +351,25 @@
     font-weight: 800;
   }
 
-  /* Interactive estimator */
+  /* Interactive estimator — white card on the light band */
   .calc-box {
-    background: var(--navy);
-    color: #fff;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
     border-radius: 20px;
-    padding: 24px 20px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
   }
   .calc-box h2 {
     font-size: 22px;
     font-weight: 800;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 6px;
   }
   .calc-box .sub {
-    color: #CBD5E1;
+    color: var(--muted);
     font-size: 14px;
     margin-bottom: 18px;
   }
@@ -321,7 +377,7 @@
   .opt-label {
     font-size: 13px;
     font-weight: 700;
-    color: var(--gold);
+    color: var(--gold-deep);
     margin-bottom: 8px;
     display: block;
   }
@@ -334,35 +390,39 @@
     min-height: 44px;
     padding: 8px 14px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    color: var(--body);
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
+  .chip:active { background: #F1F5F9; }
   .chip.active {
-    background: var(--gold);
-    color: var(--navy);
-    border-color: var(--gold);
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
     font-weight: 800;
   }
   .calc-result {
     margin-top: 18px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(242, 184, 75, 0.4);
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
     border-radius: 14px;
     padding: 16px;
   }
   .calc-result strong {
     display: block;
     font-size: 16px;
-    color: #FFE082;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 6px;
   }
   .calc-result p {
     font-size: 14px;
-    color: #E2E8F0;
+    color: var(--body);
     margin-bottom: 14px;
   }
 
@@ -370,11 +430,12 @@
   .showcase {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 0;
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .showcase img {
@@ -384,11 +445,13 @@
     display: block;
   }
   .showcase-body {
-    padding: 20px;
+    padding: 22px;
   }
   .showcase-body h3 {
     font-size: 20px;
     font-weight: 800;
+    word-break: keep-all;
+    color: var(--navy);
     margin-bottom: 8px;
   }
   .showcase-body p {
@@ -408,6 +471,9 @@
     -webkit-overflow-scrolling: touch;
   }
   .gal-tabs::-webkit-scrollbar { display: none; }
+  @media (max-width: 400px) {
+    .gal-tabs { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+  }
   .gal-tab {
     flex: 0 0 auto;
     display: inline-flex;
@@ -418,7 +484,7 @@
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
-    color: var(--ink);
+    color: var(--body);
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -431,7 +497,7 @@
     font-size: 12px;
     font-weight: 800;
     color: var(--gold-deep);
-    background: #FEF3C7;
+    background: #FFFBEB;
     border-radius: 999px;
     padding: 1px 7px;
   }
@@ -440,7 +506,7 @@
     border-color: var(--navy);
     color: #fff;
   }
-  .gal-tab.active .cnt { background: var(--gold); color: var(--navy); }
+  .gal-tab.active .cnt { background: var(--gold-bright); color: var(--navy); }
   .gal-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -455,9 +521,10 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
-    background: var(--navy);
+    background: #EFF3F8;
     cursor: pointer;
     font: inherit;
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
     -webkit-tap-highlight-color: transparent;
   }
   .g-card img {
@@ -481,7 +548,7 @@
     font-weight: 800;
     line-height: 1.5;
     color: var(--navy);
-    background: rgba(242, 184, 75, 0.95);
+    background: rgba(245, 158, 11, 0.95);
     border-radius: 999px;
     padding: 2px 8px;
   }
@@ -491,7 +558,7 @@
     color: var(--muted);
   }
 
-  /* Lightbox */
+  /* Lightbox — deep navy stage for photos */
   html.lb-open, html.lb-open body { overflow: hidden; }
   .lb {
     position: fixed;
@@ -499,7 +566,7 @@
     z-index: 100;
     display: flex;
     flex-direction: column;
-    background: rgba(6, 12, 24, 0.97);
+    background: rgba(10, 18, 34, 0.97);
     color: #fff;
   }
   .lb[hidden] { display: none; }
@@ -564,7 +631,7 @@
     justify-content: center;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(11, 25, 48, 0.72);
+    background: rgba(15, 27, 51, 0.78);
     color: #fff;
     font-size: 26px;
     line-height: 1;
@@ -572,7 +639,7 @@
     z-index: 2;
     -webkit-tap-highlight-color: transparent;
   }
-  .lb-nav:active { background: var(--gold); color: var(--navy); }
+  .lb-nav:active { background: var(--gold-bright); color: var(--navy); }
   .lb-prev { left: 10px; }
   .lb-next { right: 10px; }
   .lb-info {
@@ -585,7 +652,7 @@
     font-size: 12px;
     font-weight: 800;
     color: var(--navy);
-    background: var(--gold);
+    background: var(--gold-bright);
     border-radius: 999px;
     padding: 3px 10px;
     margin-bottom: 6px;
@@ -608,44 +675,58 @@
   }
 
   footer {
+    background: var(--bg-alt);
     border-top: 1px solid var(--line);
     padding: 28px 0;
     font-size: 13.5px;
     color: var(--muted);
     text-align: center;
   }
+  footer strong { color: var(--navy); font-size: 14.5px; }
 
-  /* Bottom mobile sticky bar */
+  /* Bottom mobile sticky bar — white bar, no wrapped labels */
   .sticky-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 40;
-    background: rgba(11, 25, 48, 0.96);
-    border-top: 1px solid rgba(242, 184, 75, 0.35);
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: saturate(1.2) blur(8px);
+    backdrop-filter: saturate(1.2) blur(8px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(15, 27, 51, 0.08);
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     display: flex;
     gap: 10px;
     justify-content: center;
   }
   .sticky-bar a {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     max-width: 240px;
     min-height: 46px;
+    padding: 0 10px;
     border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-weight: 800;
     font-size: 14.5px;
+    line-height: 1.2;
   }
-  .sb-call { background: var(--gold); color: var(--navy); }
-  .sb-blog { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .sb-call { background: var(--gold-bright); color: var(--navy); }
+  .sb-blog { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
 
   @media (min-width: 760px) {
+    .hero { padding: 58px 0 58px; }
+    .hero-in { grid-template-columns: 1.05fr 0.95fr; gap: 38px; }
+    .hero-media img { aspect-ratio: 4 / 3.1; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .showcase { grid-template-columns: 1.1fr 1fr; }
+    .showcase { grid-template-columns: 1.05fr 1fr; }
     .showcase img { height: 100%; min-height: 280px; }
     .sticky-bar { display: none; }
     body { padding-bottom: 20px; }
@@ -668,9 +749,8 @@
 </header>
 
 <section class="hero">
-  <div class="hero-bg"></div>
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-copy">
       <span class="badge-pill">☀️ 원주 · 횡성 · 강원도 전지역 &amp; 전국 출장</span>
       <h1>전기요금 줄이는 <em>태양광 설치</em><br>믿고 맡기는 <em>인버터 교체</em></h1>
       <p>주택용 3kW·5kW부터 공장·축사 지붕형 20kW+, 단종·고장 난 노후 인버터 1:1 교체까지 선우 에너지가 현장에 맞춰 직접 시공합니다.</p>
@@ -694,10 +774,13 @@
         </div>
       </div>
     </div>
+    <div class="hero-media">
+      <img src="hero-house.png" alt="주택 지붕 태양광 시공 사례">
+    </div>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="sec-head">
       <h2>선우 에너지 주요 시공 분야</h2>
@@ -750,7 +833,7 @@
   </div>
 </section>
 
-<section id="check" style="padding-top: 10px;">
+<section id="check" class="alt" style="padding-top: 10px;">
   <div class="wrap">
     <div class="calc-box">
       <h2>우리 집·현장에 맞는 상담 포인트 확인</h2>
@@ -794,7 +877,7 @@
         <span class="card-tag">시공 사례 · 블로그 연동</span>
         <h3>실제 시공 현장과 소식은 블로그에서 확인하세요</h3>
         <p>원주·횡성·강원도 전지역 인버터 교체 현장 사진과 2027년 태양광 지원사업 소식을 네이버 블로그에 꾸준히 올리고 있습니다.</p>
-        <a class="btn-primary" style="background: var(--navy); color: #fff;" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">선우 에너지 네이버 블로그 열기 →</a>
+        <a class="btn-primary btn-navy" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">선우 에너지 네이버 블로그 열기 →</a>
       </div>
     </div>
   </div>
