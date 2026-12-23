@@ -58,8 +58,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(11, 25, 48, 0.94);
-    backdrop-filter: blur(10px);
+    background: var(--navy);
     border-bottom: 1px solid rgba(242, 184, 75, 0.22);
     color: #fff;
   }
@@ -67,14 +66,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    height: 64px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-height: 64px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex: 1 1 120px;
     min-width: 0;
+    overflow: hidden;
   }
   .brand img {
     width: 40px;
@@ -84,18 +88,30 @@
     object-fit: cover;
     flex-shrink: 0;
   }
+  .brand-txt {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
   .brand-txt strong {
     display: block;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-txt span {
     display: block;
     font-size: 11.5px;
     color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .head-call {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -218,6 +234,7 @@
 
   /* Sections */
   section { padding: 40px 0; }
+  section[id] { scroll-margin-top: 84px; }
   .sec-head {
     margin-bottom: 22px;
   }
@@ -650,7 +667,7 @@
     <div>
       <span class="badge-pill">☀️ 원주 · 횡성 · 강원도 전지역 &amp; 전국 출장</span>
       <h1>전기요금 줄이는 <em>태양광 설치</em><br>믿고 맡기는 <em>인버터 교체</em></h1>
-      <p>주택용 3kW·5kW부터 공장·축사 지붕형 20kW+, 단종·고장 난 노후 인버터 1:1 교체까지 선우 에너지 박팀장이 현장에 맞춰 직접 시공합니다.</p>
+      <p>주택용 3kW·5kW부터 공장·축사 지붕형 20kW+, 단종·고장 난 노후 인버터 1:1 교체까지 선우 에너지가 현장에 맞춰 직접 시공합니다.</p>
       <div class="cta-row">
         <a class="btn-primary" href="tel:010-2836-7771">전화 상담 010-2836-7771</a>
         <a class="btn-ghost" href="#check">간편 조건 확인하기</a>
@@ -755,7 +772,7 @@
         <strong>주택 태양광 3kW · 강원(원주·횡성 등) 안내</strong>
         <p>4인 가구 기준 월 300~400kWh 발전으로 월 7~9만 원 전기요금 절감이 가능해요. 지붕 재질(슬라브·징크·기와)만 알려주시면 바로 견적 상담해 드립니다.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="tel:010-2836-7771">박팀장에게 바로 전화하기</a>
+          <a class="btn-primary" href="tel:010-2836-7771">선우에너지에게 바로 전화하기</a>
           <a class="btn-ghost" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">시공 사례 블로그 보기</a>
         </div>
       </div>
@@ -779,7 +796,7 @@
 
 <footer>
   <div class="wrap">
-    <strong>선우 에너지 (태양광시공팀 박팀장)</strong><br>
+    <strong>선우 에너지 (태양광 시공팀)</strong><br>
     상담·출장 문의 : 010-2836-7771 · 강원도 전지역 및 전국 시공<br>
     © SUNWOO ENERGY
   </div>
