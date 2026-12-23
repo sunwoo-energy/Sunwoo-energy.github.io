@@ -529,13 +529,14 @@
     aspect-ratio: 4 / 3;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     background: #EFF3F8;
     cursor: pointer;
     font: inherit;
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 4px 12px rgba(15, 27, 51, 0.05);
     -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
   .g-card img {
     width: 100%;
@@ -544,28 +545,44 @@
     display: block;
     transition: transform 0.25s ease;
   }
+  @media (hover: hover) {
+    .g-card:hover { box-shadow: 0 2px 4px rgba(15, 27, 51, 0.06), 0 10px 24px rgba(15, 27, 51, 0.10); }
+    .g-card:hover img { transform: scale(1.04); }
+  }
   .g-card:active img { transform: scale(1.05); }
   .g-card:active { opacity: 0.92; }
-  .g-chip {
-    position: absolute;
-    left: 6px;
-    top: 6px;
-    max-width: calc(100% - 12px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.5;
-    color: var(--navy);
-    background: rgba(245, 158, 11, 0.95);
-    border-radius: 999px;
-    padding: 2px 8px;
+  .gal-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
   }
+  .gal-more[hidden] { display: none; }
+  .gal-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.05);
+    transition: background 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gal-more-btn:hover { background: #F8FAFC; border-color: var(--gold); }
+  .gal-more-btn:active { background: #F1F5F9; transform: translateY(1px); }
   .gal-note {
     margin-top: 12px;
     font-size: 12.5px;
     color: var(--muted);
+    text-align: center;
   }
 
   /* Lightbox — deep navy stage for photos */
@@ -675,10 +692,11 @@
 
   @media (min-width: 600px) {
     .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .g-chip { font-size: 11.5px; left: 8px; top: 8px; }
   }
   @media (min-width: 900px) {
     .gal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .gal-more { margin-top: 24px; }
+    .gal-more-btn { min-height: 48px; padding: 0 26px; font-size: 14.5px; }
     .lb-prev { left: 24px; }
     .lb-next { right: 24px; }
     .lb-cap { font-size: 15.5px; }
@@ -844,6 +862,9 @@
     </div>
     <div class="gal-tabs" id="gal-tabs" role="tablist" aria-label="시공 사례 분류"></div>
     <div class="gal-grid" id="gal-grid"></div>
+    <div class="gal-more" id="gal-more" hidden>
+      <button type="button" class="gal-more-btn" id="gal-more-btn" aria-controls="gal-grid"></button>
+    </div>
     <p class="gal-note">사진을 누르면 크게 볼 수 있고, 좌우로 넘겨 다음 사진으로 이동할 수 있습니다.</p>
   </div>
 </section>
@@ -1144,8 +1165,11 @@ const GALLERY = [
 ];
 
 (function () {
+  const PAGE_SIZE = 12;
   const tabsEl = document.getElementById("gal-tabs");
   const gridEl = document.getElementById("gal-grid");
+  const moreEl = document.getElementById("gal-more");
+  const moreBtn = document.getElementById("gal-more-btn");
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbCount = document.getElementById("lb-count");
@@ -1153,6 +1177,7 @@ const GALLERY = [
   const lbCap = document.getElementById("lb-cap");
   let curCat = "all";
   let curList = [];
+  let shownCount = 0;
   let lbPos = 0;
   let lastFocus = null;
 
@@ -1178,17 +1203,9 @@ const GALLERY = [
     tabsEl.appendChild(b);
   });
 
-  function applyFilter(key) {
-    curCat = key;
-    tabsEl.querySelectorAll(".gal-tab").forEach(b => {
-      const on = b.dataset.cat === key;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    curList = [];
-    GALLERY.forEach((p, i) => { if (key === "all" || p.c === key) curList.push(i); });
+  function appendCards(from, to) {
     const frag = document.createDocumentFragment();
-    curList.forEach(i => {
+    curList.slice(from, to).forEach(i => {
       const p = GALLERY[i];
       const card = document.createElement("button");
       card.type = "button";
@@ -1202,15 +1219,54 @@ const GALLERY = [
       img.decoding = "async";
       img.width = 1000;
       img.height = 750;
-      const chip = document.createElement("span");
-      chip.className = "g-chip";
-      chip.textContent = GALLERY_CAT_NAMES[p.c];
       card.appendChild(img);
-      card.appendChild(chip);
       card.addEventListener("click", () => openLb(i));
       frag.appendChild(card);
     });
-    gridEl.replaceChildren(frag);
+    gridEl.appendChild(frag);
+    shownCount = Math.min(to, curList.length);
+    updateMore();
+  }
+
+  function updateMore() {
+    const total = curList.length;
+    if (total <= PAGE_SIZE) {
+      moreEl.hidden = true;
+      return;
+    }
+    moreEl.hidden = false;
+    if (shownCount >= total) {
+      moreBtn.textContent = "접기 (처음 " + PAGE_SIZE + "장만 보기)";
+      moreBtn.dataset.action = "collapse";
+    } else {
+      moreBtn.textContent = "시공 사진 더보기 (현재 " + shownCount + " / 전체 " + total + "장)";
+      moreBtn.dataset.action = "more";
+    }
+  }
+
+  moreBtn.addEventListener("click", () => {
+    if (moreBtn.dataset.action === "collapse") {
+      while (gridEl.children.length > PAGE_SIZE) gridEl.lastElementChild.remove();
+      shownCount = PAGE_SIZE;
+      updateMore();
+      document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    appendCards(shownCount, shownCount + PAGE_SIZE);
+  });
+
+  function applyFilter(key) {
+    curCat = key;
+    tabsEl.querySelectorAll(".gal-tab").forEach(b => {
+      const on = b.dataset.cat === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    curList = [];
+    GALLERY.forEach((p, i) => { if (key === "all" || p.c === key) curList.push(i); });
+    gridEl.replaceChildren();
+    shownCount = 0;
+    appendCards(0, PAGE_SIZE);
   }
 
   function showLb(pos) {
