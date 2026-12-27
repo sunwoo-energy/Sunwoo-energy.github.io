@@ -280,6 +280,42 @@
     background: rgba(255, 255, 255, 0.38); transition: background 0.3s ease;
   }
   .hero-dot.active::before { background: #fff; }
+  /* Hero SNS quick marks (glass tiles under the hero copy) */
+  .hero-sns {
+    display: flex; justify-content: center; align-items: stretch;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .hero-sns a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 7px;
+    min-width: 100px;
+    padding: 11px 14px 10px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    box-shadow: 0 10px 26px rgba(2, 12, 32, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    color: #fff; text-decoration: none;
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hero-sns a:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.16) 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 14px 30px rgba(2, 12, 32, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .hero-sns a:active { transform: translateY(0); }
+  .hero-sns a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .hero-sns .sns-mark {
+    display: block; width: 34px; height: 34px; flex-shrink: 0;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+  }
+  .hero-sns .sns-label { display: block; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 
   /* ============ Sections ============ */
   section { position: relative; padding: 88px 0; }
@@ -680,6 +716,9 @@
     .why-grid { grid-template-columns: 1fr; }
     .proc { grid-template-columns: 1fr; }
     .hero-inner { padding: calc(var(--nav-h) + 24px) 20px 128px; }
+    .hero-sns { gap: 10px; margin-top: 22px; }
+    .hero-sns a { min-width: 96px; gap: 6px; padding: 9px 12px 9px; border-radius: 16px; font-size: 13px; }
+    .hero-sns .sns-mark { width: 30px; height: 30px; }
     .hero-dots { left: 10px; bottom: 18px; }
     .form-card { padding: 24px 18px; border-radius: 18px; }
     .f-row { grid-template-columns: 1fr; gap: 0; }
@@ -706,6 +745,9 @@
     .brand-txt em { display: none; }
     .nav-cta { padding: 0 12px; font-size: 13px; }
     .type-opt span { font-size: 12.5px; }
+    .hero-sns { gap: 7px; }
+    .hero-sns a { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 12.5px; }
+    .hero-sns .sns-mark { width: 28px; height: 28px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -713,6 +755,7 @@
     .hero-slide { transition: none; }
     .hero-slide.active img { animation: none; }
     .hero-scroll .mouse::after { animation: none; }
+    .hero-sns a { transition: none; }
     .g-card img, .svc-photo img, .svc-card { transition: none; }
   }
 </style>
@@ -751,12 +794,28 @@
     <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-2-m.jpg"><img src="hero/hero-2.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
     <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-3-m.jpg"><img src="hero/hero-3.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
     <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-4-m.jpg"><img src="hero/hero-4.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
+    <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-5-m.jpg"><img src="hero/hero-5.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
+    <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-6-m.jpg"><img src="hero/hero-6.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-inner">
     <p class="hero-kicker">강원 · 전국 태양광 전문 시공</p>
     <h1>선우에너지</h1>
     <p class="hero-sub">주택·공장·창고 태양광부터<br>인버터 교체까지 직접 시공합니다</p>
+    <nav class="hero-sns" aria-label="선우에너지 SNS 바로가기">
+      <a href="https://blog.naver.com/sw-energy7771" target="_blank" rel="noopener" aria-label="선우에너지 네이버 블로그 새 창에서 열기">
+        <svg class="sns-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="9.5" fill="#03C75A"/><path d="M12 24.5V11.5l12 13v-13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sns-label">블로그</span>
+      </a>
+      <a href="https://www.youtube.com/@sunwooenergy" target="_blank" rel="noopener" aria-label="선우에너지 유튜브 채널 새 창에서 열기">
+        <svg class="sns-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="9.5" fill="#FF0000"/><path d="M14.6 11.6 25.2 18l-10.6 6.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="sns-label">유튜브</span>
+      </a>
+      <a href="https://www.instagram.com/sunwooenergy/" target="_blank" rel="noopener" aria-label="선우에너지 인스타그램 새 창에서 열기">
+        <svg class="sns-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><defs><linearGradient id="snsIgGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.24" stop-color="#FA7E1E"/><stop offset="0.5" stop-color="#D62976"/><stop offset="0.76" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="36" height="36" rx="9.5" fill="url(#snsIgGrad)"/><rect x="9.4" y="9.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="18" r="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="23.3" cy="12.7" r="1.5" fill="#fff"/></svg>
+        <span class="sns-label">인스타그램</span>
+      </a>
+    </nav>
   </div>
   <a class="hero-scroll" href="#about" aria-label="아래로 스크롤해 회사소개 보기">
     <span class="mouse" aria-hidden="true"></span>
@@ -767,6 +826,8 @@
     <button type="button" class="hero-dot" aria-label="대문 사진 2" aria-pressed="false"></button>
     <button type="button" class="hero-dot" aria-label="대문 사진 3" aria-pressed="false"></button>
     <button type="button" class="hero-dot" aria-label="대문 사진 4" aria-pressed="false"></button>
+    <button type="button" class="hero-dot" aria-label="대문 사진 5" aria-pressed="false"></button>
+    <button type="button" class="hero-dot" aria-label="대문 사진 6" aria-pressed="false"></button>
   </div>
 </section>
 
