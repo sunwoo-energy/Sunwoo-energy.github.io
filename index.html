@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0A2A5E">
 <title>선우 에너지 | 태양광 설치 · 인버터 교체</title>
 <meta name="google-site-verification" content="3sxGM_eW8oNJGZouHKToxYIzfu2O00QiutGZc3qJZgA" />
 <meta name="google-site-verification" content="L9MIdqJlErvgZ20PnLV2UCBkp2AzeUl52YU7eUrqC4E" />
@@ -17,850 +17,933 @@
 <meta property="og:title" content="선우 에너지 | 태양광 설치 · 인버터 교체">
 <meta property="og:description" content="선우 에너지 | 강원·전국 태양광 설치, 공장·주택 지붕형 태양광 시공, 인버터 교체 전문. 무료 현장 방문 견적 010-2836-7771">
 <meta property="og:url" content="https://sunwooenergy.com/">
-<meta property="og:image" content="https://sunwooenergy.com/emblem.png">
+<meta property="og:image" content="https://sunwooenergy.com/hero/hero-1.jpg">
+<meta property="og:image:alt" content="선우에너지 태양광 시공 현장 드론 사진">
 <style>
   /*
-    Look: Clean White Minimal — matched to the Naver blog PC home title
-    (white paper, deep navy typography, gold/amber accents, thin slate borders).
-    Structure, content, gallery (408), estimator (#check), tel links and lightbox unchanged.
+    Look: Blue & White Solar — full-screen drone hero + transparent navigation in the
+    style of laelenergy.com, blue/white palette, centered section headings.
+    Structure: nav -> hero slideshow -> about -> 4 services -> strengths/process band
+    -> gallery (408 photos, 3 tabs, 12 + more, lightbox) -> quote form -> footer.
   */
   :root {
-    --navy: #0F1B33;
-    --navy-2: #1B2D52;
-    --gold: #D97706;
-    --gold-strong: #C26A0C;
-    --gold-deep: #B45309;
-    --gold-bright: #F59E0B;
+    --blue-950: #061A3C;
+    --blue-900: #0A2A5E;
+    --blue-800: #0F3A80;
+    --blue-700: #1450A8;
+    --blue-600: #1A63D2;
+    --blue-500: #2E7DEB;
+    --blue-100: #E1EDFC;
+    --blue-50: #F3F8FE;
+    --ink: #0B2144;
+    --body: #3B4D66;
+    --muted: #566A84;
+    --line: #D8E3F1;
+    --line-strong: #B9CBE3;
     --bg: #FFFFFF;
-    --bg-alt: #F8FAFC;
-    --surface: #FFFFFF;
-    --ink: #0F1B33;
-    --body: #334155;
-    --muted: #475569;
-    --line: #E2E8F0;
-    --line-strong: #CBD5E1;
-    --shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 8px 24px rgba(15, 27, 51, 0.05);
+    --bg-alt: #F3F8FD;
+    --shadow: 0 1px 2px rgba(10, 42, 94, 0.05), 0 10px 28px rgba(10, 42, 94, 0.08);
+    --nav-h: 76px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
     background: var(--bg);
     color: var(--body);
     line-height: 1.6;
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  ::selection { background: #FDE68A; color: var(--navy); }
+  ::selection { background: #CFE3FD; color: var(--blue-950); }
   a { color: inherit; text-decoration: none; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+  img { max-width: 100%; }
+  .nw { white-space: nowrap; }
 
-  .wrap {
-    width: 100%;
-    max-width: 1040px;
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ Navigation ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(4, 16, 38, 0.62) 0%, rgba(4, 16, 38, 0.26) 68%, rgba(4, 16, 38, 0) 100%);
+    transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  }
+  .nav-in {
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* Header — clean white bar with hairline border */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(255, 255, 255, 0.96);
-    -webkit-backdrop-filter: saturate(1.2) blur(8px);
-    backdrop-filter: saturate(1.2) blur(8px);
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-  }
-  .head-in {
+    height: var(--nav-h);
+    padding: 0 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    min-height: 64px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: 1 1 120px;
-    min-width: min-content;
-  }
-  .brand img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #fff;
-    object-fit: cover;
-    flex-shrink: 0;
-    box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(15, 27, 51, 0.08);
-  }
-  .brand-txt {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-  }
-  .brand-txt strong {
-    display: block;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--navy);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .brand-txt span {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.3;
-    word-break: keep-all;
-    color: var(--gold-deep);
-  }
-  .head-call {
-    flex: 0 0 auto;
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--navy);
-    color: #fff;
-    font-weight: 800;
-    font-size: 14px;
-    padding: 10px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-    min-height: 44px;
-    border: 1px solid var(--navy);
-    box-shadow: 0 4px 12px rgba(15, 27, 51, 0.14);
-  }
-  .head-call:active { background: var(--navy-2); }
-
-  @media (max-width: 400px) {
-    .wrap { padding: 0 14px; }
-    .head-in { gap: 8px; }
-    .brand img { width: 36px; height: 36px; }
-    .head-call { font-size: 13px; padding: 8px 12px; }
-  }
-
-  /* Hero — white title block + framed photo, like the blog PC home title */
-  .hero {
-    position: relative;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-    color: var(--ink);
-    overflow: hidden;
-    padding: 44px 0 50px;
-  }
-  .hero-in {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 26px;
-    align-items: center;
-  }
-  .hero-media { min-width: 0; }
-  .hero-media img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    height: auto;
-    object-fit: cover;
-    object-position: 95% 50%;
-    display: block;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    box-shadow: 0 16px 40px rgba(15, 27, 51, 0.10);
-    background: #EFF3F8;
-  }
-  .badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #FFFBEB;
-    border: 1px solid #FCD34D;
-    color: var(--gold-deep);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    line-height: 1.24;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 14px;
-  }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--gold-strong);
-  }
-  .hero p {
-    font-size: 16px;
-    color: var(--body);
-    max-width: 560px;
-    margin-bottom: 24px;
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 22px;
-    border-radius: 12px;
-    background: var(--gold-bright);
-    color: var(--navy);
-    font-weight: 800;
-    font-size: 15px;
-    border: 1px solid #E58E09;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(180, 83, 9, 0.18), 0 6px 16px rgba(245, 158, 11, 0.20);
-    transition: background 0.15s ease, transform 0.15s ease;
-  }
-  .btn-primary:active { background: #E58E09; transform: translateY(1px); }
-  .btn-navy {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.16), 0 6px 16px rgba(15, 27, 51, 0.16);
-  }
-  .btn-navy:active { background: var(--navy-2); }
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 18px;
-    border-radius: 12px;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
-    transition: background 0.15s ease;
-  }
-  .btn-ghost:active { background: #F1F5F9; }
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 26px;
-  }
-  .stat {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04);
-  }
-  .stat strong {
-    display: block;
-    color: var(--navy);
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    word-break: keep-all;
-  }
-  .stat span {
-    font-size: 12.5px;
-    color: var(--muted);
-    word-break: keep-all;
-  }
-
-  /* Sections — white / #f8fafc alternation */
-  section { padding: 48px 0; }
-  section[id] { scroll-margin-top: 84px; }
-  section.alt {
-    background: var(--bg-alt);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .sec-head {
-    margin-bottom: 22px;
-  }
-  .sec-head h2 {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-  .sec-head p {
-    font-size: 15px;
-    color: var(--muted);
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: 1fr;
     gap: 14px;
   }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: var(--shadow);
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex-shrink: 0; }
+  .brand img {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: block;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.22);
+    flex-shrink: 0;
   }
-  .card-tag {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--gold-deep);
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+  .brand-txt { display: block; min-width: 0; }
+  .brand-txt strong {
+    display: block;
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15;
+    color: inherit; white-space: nowrap;
   }
-  .card h3 {
-    font-size: 19px;
-    font-weight: 800;
-    word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 8px;
+  .brand-txt em {
+    display: block; font-style: normal;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4;
+    opacity: 0.86; white-space: nowrap;
   }
-  .card p {
-    font-size: 14.5px;
-    color: var(--muted);
-    margin-bottom: 12px;
+  .nav-menu { display: none; align-items: center; gap: 4px; margin: 0 auto; }
+  .nav-menu a {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 18px;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+    color: inherit; white-space: nowrap;
   }
-  .card ul {
-    list-style: none;
-    display: grid;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--body);
+  .nav-menu a::after {
+    content: "";
+    position: absolute; left: 18px; right: 18px; bottom: 9px; height: 2px; border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.2s ease; opacity: 0.9;
   }
-  .card li::before {
-    content: "✓ ";
-    color: var(--gold-deep);
-    font-weight: 800;
+  .nav-menu a:hover::after, .nav-menu a:focus-visible::after { transform: scaleX(1); }
+  .nav-cta {
+    flex-shrink: 0;
+    margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 22px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 100%);
+    color: #fff; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 18px rgba(10, 42, 94, 0.3);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .nav-cta:hover { filter: brightness(1.08); }
+  .nav-cta:active { transform: translateY(1px); }
+  .nav-burger {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: transparent; border: 0; border-radius: 8px;
+    color: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-burger span {
+    display: block; width: 24px; height: 2px; border-radius: 2px;
+    background: currentColor; margin: 3px 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav.open .nav-burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav.open .nav-burger span:nth-child(2) { opacity: 0; }
+  .nav.open .nav-burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-drawer {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: #fff; color: var(--ink);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 18px 36px rgba(10, 42, 94, 0.16);
+    padding: 4px 0 14px;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .nav.open .nav-drawer { opacity: 1; visibility: visible; transform: none; }
+  .nav-drawer a {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 52px; padding: 0 24px;
+    font-size: 17px; font-weight: 700; color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-drawer a:last-child { border-bottom: 0; }
+  .nav-drawer a span { color: var(--blue-500); font-size: 16px; font-weight: 700; }
+  .nav-drawer .drawer-call { color: var(--blue-700); font-weight: 800; }
+  .nav.solid {
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: saturate(1.3) blur(10px);
+    backdrop-filter: saturate(1.3) blur(10px);
+    color: var(--ink);
+    box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(10, 42, 94, 0.07);
+  }
+  .nav.solid .brand img { box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(10, 42, 94, 0.12); }
+  .nav.solid .brand-txt em { color: var(--blue-600); opacity: 1; }
+  .nav.open { background: rgba(255, 255, 255, 0.99); color: var(--ink); box-shadow: 0 8px 24px rgba(10, 42, 94, 0.10); }
+  .nav.open .brand img { box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(10, 42, 94, 0.12); }
+  .nav.open .brand-txt em { color: var(--blue-600); opacity: 1; }
+  @media (min-width: 961px) {
+    .nav-menu { display: flex; }
+    .nav-cta { margin-left: 0; }
+    .nav-burger { display: none; }
+    .nav-drawer { display: none; }
   }
 
-  /* Interactive estimator — white card on the light band */
-  .calc-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    border-radius: 20px;
-    padding: 26px 22px;
-    box-shadow: var(--shadow);
+  /* ============ Hero ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    background: var(--blue-950);
+    isolation: isolate;
   }
-  .calc-box h2 {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+  .hero-slides { position: absolute; inset: 0; z-index: -2; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide picture { display: block; width: 100%; height: 100%; }
+  .hero-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+    filter: brightness(1.06) saturate(1.06);
+  }
+  .hero-slide.active img { animation: heroZoom 8s ease-out both; }
+  @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+  .hero-shade {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(4, 18, 44, 0.66) 0%, rgba(4, 18, 44, 0.34) 34%, rgba(4, 18, 44, 0.44) 60%, rgba(4, 18, 44, 0.78) 100%),
+      radial-gradient(120% 85% at 50% 42%, rgba(8, 34, 84, 0.04) 0%, rgba(8, 34, 84, 0.4) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1080px;
+    padding: calc(var(--nav-h) + 28px) 24px 124px;
+  }
+  .hero-kicker {
+    font-size: clamp(16px, 1.9vw, 23px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
     word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 6px;
   }
-  .calc-box .sub {
-    color: var(--muted);
-    font-size: 14px;
+  .hero h1 {
+    font-size: clamp(50px, 8.6vw, 108px);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    color: #fff;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.38);
     margin-bottom: 18px;
   }
-  .opt-group { margin-bottom: 16px; }
-  .opt-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--gold-deep);
-    margin-bottom: 8px;
-    display: block;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .chip {
-    min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    color: var(--body);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .chip:active { background: #F1F5F9; }
-  .chip.active {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-    font-weight: 800;
-  }
-  .calc-result {
-    margin-top: 18px;
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .calc-result strong {
-    display: block;
-    font-size: 16px;
+  .hero-sub {
+    font-size: clamp(15px, 1.55vw, 21px);
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.95);
     word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 6px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
   }
-  .calc-result p {
-    font-size: 14px;
-    color: var(--body);
+  .hero-scroll {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.32em;
+    white-space: nowrap;
+  }
+  .hero-scroll .mouse {
+    width: 24px; height: 38px; border: 2px solid rgba(255, 255, 255, 0.88); border-radius: 14px;
+    position: relative; display: block;
+  }
+  .hero-scroll .mouse::after {
+    content: "";
+    position: absolute; left: 50%; top: 7px;
+    width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #fff;
+    animation: scrollDot 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollDot {
+    0% { transform: translateY(0); opacity: 1; }
+    70% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+  .hero-dots { position: absolute; left: 22px; bottom: 24px; z-index: 3; display: flex; gap: 2px; }
+  .hero-dot { width: 28px; height: 44px; padding: 20px 0; border: 0; background: transparent; cursor: pointer; }
+  .hero-dot::before {
+    content: ""; display: block; width: 28px; height: 4px; border-radius: 2px;
+    background: rgba(255, 255, 255, 0.38); transition: background 0.3s ease;
+  }
+  .hero-dot.active::before { background: #fff; }
+
+  /* ============ Sections ============ */
+  section { position: relative; padding: 88px 0; }
+  section[id] { scroll-margin-top: calc(var(--nav-h) - 1px); }
+  .sec-head { max-width: 780px; margin: 0 auto 42px; text-align: center; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    padding: 6px 14px; border-radius: 999px;
     margin-bottom: 14px;
   }
+  .sec-head h2, .about-copy h2, .contact-info h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.28;
+    color: var(--ink); word-break: keep-all;
+  }
+  .sec-head h2 { margin-bottom: 12px; }
+  .sec-head p { font-size: 16px; color: var(--muted); line-height: 1.7; word-break: keep-all; }
 
-  /* Photo banner */
-  .showcase {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
+  /* ============ About ============ */
+  .about { background: #fff; }
+  .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .about-copy h2 { margin-bottom: 18px; }
+  .about-copy p { font-size: 16px; color: var(--body); line-height: 1.85; margin-bottom: 12px; word-break: keep-all; }
+  .about-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .stat {
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--blue-50) 100%);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 22px; box-shadow: var(--shadow);
+  }
+  .stat strong {
+    display: block; font-size: 30px; font-weight: 900; letter-spacing: -0.03em;
+    color: var(--blue-700); line-height: 1.2; margin-bottom: 6px; word-break: keep-all;
+  }
+  .stat span { font-size: 14px; font-weight: 600; color: var(--muted); word-break: keep-all; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; white-space: nowrap; text-align: center;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-blue { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+  .btn-blue:hover { background: var(--blue-700); border-color: var(--blue-700); }
+  .btn-line { background: #fff; border-color: var(--line-strong); color: var(--blue-800); }
+  .btn-line:hover { border-color: var(--blue-500); color: var(--blue-700); background: var(--blue-50); }
+
+  /* ============ Services ============ */
+  .services { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .svc-card {
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
     box-shadow: var(--shadow);
-    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .showcase img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    display: block;
+  @media (hover: hover) {
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(10, 42, 94, 0.06), 0 18px 40px rgba(10, 42, 94, 0.13); }
+    .svc-card:hover .svc-photo img { transform: scale(1.05); }
   }
-  .showcase-body {
-    padding: 22px;
+  .svc-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #DCE7F5; }
+  .svc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .svc-num {
+    position: absolute; left: 14px; top: 14px;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(6, 26, 60, 0.74); color: #fff;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.02em;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   }
-  .showcase-body h3 {
-    font-size: 20px;
-    font-weight: 800;
-    word-break: keep-all;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-  .showcase-body p {
-    font-size: 14.5px;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-  .showcase-body .btn-primary {
-    max-width: 100%;
-    padding: 0 18px;
-    white-space: nowrap;
-  }
-  @media (max-width: 400px) {
-    .showcase-body { padding: 18px; }
-    .showcase-body .btn-primary { padding: 0 14px; font-size: 14px; }
-  }
+  .svc-body { display: flex; flex-direction: column; flex: 1; padding: 22px 20px 20px; }
+  .svc-body h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 8px; word-break: keep-all; }
+  .svc-body p { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; word-break: keep-all; }
+  .svc-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--body); margin-bottom: 20px; }
+  .svc-list li { position: relative; padding-left: 16px; line-height: 1.55; word-break: keep-all; }
+  .svc-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-500); }
+  .svc-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .svc-actions .btn { padding: 0 8px; font-size: 14px; min-height: 46px; }
 
-  /* Construction photo gallery */
+  /* ============ Strengths & process band ============ */
+  .band {
+    background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 58%, var(--blue-700) 100%);
+    color: #fff; overflow: hidden;
+  }
+  .band::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 90% at 88% 8%, rgba(70, 150, 255, 0.32), rgba(70, 150, 255, 0) 62%),
+      radial-gradient(52% 82% at 4% 96%, rgba(46, 125, 235, 0.26), rgba(46, 125, 235, 0) 62%);
+  }
+  .band > .wrap { position: relative; z-index: 1; }
+  .band .sec-head { margin-bottom: 36px; }
+  .band .kicker { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.24); color: #DCEBFF; }
+  .band .sec-head h2 { color: #fff; }
+  .band .sec-head p { color: rgba(224, 238, 255, 0.82); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
+  .why-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px; padding: 24px 22px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .why-ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; color: #fff;
+  }
+  .why-ico svg { width: 24px; height: 24px; display: block; }
+  .why-item h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: #fff; margin-bottom: 6px; }
+  .why-item p { font-size: 14px; line-height: 1.65; color: rgba(230, 241, 255, 0.84); word-break: keep-all; }
+  .proc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .proc-head h3 { font-size: 21px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+  .proc-head span { font-size: 13.5px; color: rgba(214, 232, 255, 0.78); }
+  .proc { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .proc li {
+    position: relative;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px; padding: 20px 20px 18px;
+  }
+  .proc li:not(:last-child)::after {
+    content: ""; position: absolute; right: -11px; top: 50%;
+    width: 7px; height: 7px;
+    border-top: 2px solid rgba(255, 255, 255, 0.55);
+    border-right: 2px solid rgba(255, 255, 255, 0.55);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .proc .num { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: #8EC0FF; margin-bottom: 8px; }
+  .proc strong { display: block; font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .proc small { display: block; font-size: 13px; line-height: 1.6; color: rgba(224, 238, 255, 0.8); word-break: keep-all; }
+
+  /* ============ Gallery ============ */
+  .gallery { background: #fff; }
   .gal-tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 2px 20px 14px;
-    margin: 0 -20px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    display: flex; gap: 8px; overflow-x: auto;
+    padding: 2px 24px 16px; margin: 0 -24px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .gal-tabs::-webkit-scrollbar { display: none; }
-  @media (max-width: 400px) {
-    .gal-tabs { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
-  }
   .gal-tab {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 14px;
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 46px; padding: 0 18px;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--body);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    background: #fff; color: var(--body);
+    font-family: inherit; font-size: 14.5px; font-weight: 700;
+    white-space: nowrap; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .gal-tab:active { transform: scale(0.97); }
   .gal-tab .cnt {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--gold-deep);
-    background: #FFFBEB;
-    border-radius: 999px;
-    padding: 1px 7px;
+    font-size: 12px; font-weight: 800; color: var(--blue-700);
+    background: var(--blue-100); border-radius: 999px; padding: 1px 8px;
   }
-  .gal-tab.active {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #fff;
-  }
-  .gal-tab.active .cnt { background: var(--gold-bright); color: var(--navy); }
-  .gal-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+  .gal-tab.active { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
+  .gal-tab.active .cnt { background: #fff; color: var(--blue-700); }
+  .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .g-card {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: #EFF3F8;
-    cursor: pointer;
-    font: inherit;
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 4px 12px rgba(15, 27, 51, 0.05);
+    position: relative; display: block; width: 100%;
+    aspect-ratio: 4 / 3; padding: 0;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #E3ECF8; cursor: pointer; font: inherit;
+    box-shadow: 0 1px 2px rgba(10, 42, 94, 0.04), 0 4px 12px rgba(10, 42, 94, 0.05);
     -webkit-tap-highlight-color: transparent;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
-  .g-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.25s ease;
-  }
+  .g-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
   @media (hover: hover) {
-    .g-card:hover { box-shadow: 0 2px 4px rgba(15, 27, 51, 0.06), 0 10px 24px rgba(15, 27, 51, 0.10); }
+    .g-card:hover { box-shadow: 0 2px 4px rgba(10, 42, 94, 0.06), 0 12px 26px rgba(10, 42, 94, 0.12); }
     .g-card:hover img { transform: scale(1.04); }
   }
   .g-card:active img { transform: scale(1.05); }
   .g-card:active { opacity: 0.92; }
-  .gal-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-  }
+  .gal-more { display: flex; justify-content: center; margin-top: 22px; }
   .gal-more[hidden] { display: none; }
   .gal-more-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 26px;
     border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--navy);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.05);
-    transition: background 0.15s ease, border-color 0.15s ease;
+    border: 1px solid var(--blue-700);
+    background: #fff; color: var(--blue-700);
+    font-family: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(10, 42, 94, 0.06);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .gal-more-btn:hover { background: #F8FAFC; border-color: var(--gold); }
-  .gal-more-btn:active { background: #F1F5F9; transform: translateY(1px); }
-  .gal-note {
-    margin-top: 12px;
-    font-size: 12.5px;
-    color: var(--muted);
-    text-align: center;
-  }
+  .gal-more-btn:hover { background: var(--blue-700); color: #fff; }
+  .gal-more-btn:active { transform: translateY(1px); }
+  .gal-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
-  /* Lightbox — deep navy stage for photos */
+  /* Lightbox */
   html.lb-open, html.lb-open body { overflow: hidden; }
-  .lb {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    background: rgba(10, 18, 34, 0.97);
-    color: #fff;
-  }
+  .lb { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: rgba(4, 14, 36, 0.97); color: #fff; }
   .lb[hidden] { display: none; }
-  .lb-top {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: calc(8px + env(safe-area-inset-top)) 12px 8px 18px;
-  }
-  .lb-count {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #CBD5E1;
-    letter-spacing: 0.02em;
-  }
+  .lb-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 12px 8px 18px; }
+  .lb-count { font-size: 13.5px; font-weight: 700; color: #C9DCF6; letter-spacing: 0.02em; }
   .lb-close {
-    width: 44px;
-    height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 20px; font-weight: 700; line-height: 1;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   .lb-close:active { background: rgba(255, 255, 255, 0.24); }
-  .lb-stage {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 8px;
-    overflow: hidden;
-  }
-  .lb-img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
-    display: block;
-    background: var(--navy);
-  }
+  .lb-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 8px; overflow: hidden; }
+  .lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; display: block; background: var(--blue-950); }
   .lb-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(15, 27, 51, 0.78);
-    color: #fff;
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 2;
-    -webkit-tap-highlight-color: transparent;
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(10, 42, 94, 0.78); color: #fff; font-size: 26px; line-height: 1;
+    cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent;
   }
-  .lb-nav:active { background: var(--gold-bright); color: var(--navy); }
+  .lb-nav:active { background: var(--blue-500); color: #fff; }
   .lb-prev { left: 10px; }
   .lb-next { right: 10px; }
-  .lb-info {
-    flex: 0 0 auto;
-    padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
-    text-align: center;
-  }
-  .lb-cat {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--navy);
-    background: var(--gold-bright);
-    border-radius: 999px;
-    padding: 3px 10px;
-    margin-bottom: 6px;
-  }
-  .lb-cap {
-    font-size: 14.5px;
-    color: #E2E8F0;
-    line-height: 1.5;
-  }
+  .lb-info { flex: 0 0 auto; padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); text-align: center; }
+  .lb-cat { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; background: var(--blue-500); border-radius: 999px; padding: 3px 10px; margin-bottom: 6px; }
+  .lb-cap { font-size: 14.5px; color: #E2E8F0; line-height: 1.5; }
 
   @media (min-width: 600px) {
     .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   }
+  @media (min-width: 760px) {
+    .gal-tabs { justify-content: center; margin: 0; padding: 2px 0 20px; }
+  }
   @media (min-width: 900px) {
     .gal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .gal-more { margin-top: 24px; }
-    .gal-more-btn { min-height: 48px; padding: 0 26px; font-size: 14.5px; }
+    .gal-more { margin-top: 26px; }
+    .gal-more-btn { min-height: 50px; padding: 0 30px; font-size: 15px; }
     .lb-prev { left: 24px; }
     .lb-next { right: 24px; }
     .lb-cap { font-size: 15.5px; }
   }
 
-  footer {
-    background: var(--bg-alt);
-    border-top: 1px solid var(--line);
-    padding: 28px 0;
-    font-size: 13.5px;
-    color: var(--muted);
-    text-align: center;
+  /* ============ Contact ============ */
+  .contact { background: var(--bg-alt); border-top: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: start; }
+  .contact-info { padding-top: 6px; }
+  .contact-info h2 { margin-bottom: 14px; }
+  .contact-info > p { font-size: 15.5px; color: var(--body); line-height: 1.85; margin-bottom: 24px; word-break: keep-all; }
+  .contact-cards { display: grid; gap: 10px; }
+  .ccard {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: 0 1px 2px rgba(10, 42, 94, 0.04);
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  footer strong { color: var(--navy); font-size: 14.5px; }
+  a.ccard:hover { border-color: var(--blue-500); background: var(--blue-50); }
+  .ccard .ico {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    background: var(--blue-50); color: var(--blue-700);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ccard .ico svg { width: 21px; height: 21px; display: block; }
+  .ccard small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .ccard strong { display: block; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.35; word-break: break-all; }
 
-  /* Bottom mobile sticky bar — white bar, no wrapped labels */
-  .sticky-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.97);
-    -webkit-backdrop-filter: saturate(1.2) blur(8px);
-    backdrop-filter: saturate(1.2) blur(8px);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -6px 20px rgba(15, 27, 51, 0.08);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    display: flex;
-    gap: 10px;
-    justify-content: center;
+  .form-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px 28px;
+    box-shadow: 0 2px 4px rgba(10, 42, 94, 0.04), 0 18px 44px rgba(10, 42, 94, 0.10);
   }
-  .sticky-bar a {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 240px;
-    min-height: 46px;
-    padding: 0 10px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: 800;
-    font-size: 14.5px;
-    line-height: 1.2;
+  .form-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; }
+  .form-sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; word-break: keep-all; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 16px; min-width: 0; }
+  .field label, .field .flabel { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+  .req { color: var(--blue-600); }
+  .field input[type="text"], .field input[type="tel"] {
+    width: 100%; height: 48px; padding: 0 14px;
+    border: 1px solid var(--line-strong); border-radius: 10px;
+    background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 15.5px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .sb-call { background: var(--gold-bright); color: var(--navy); }
-  .sb-blog { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
+  .field input::placeholder { color: #8D9EB5; }
+  .field input:focus { outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(46, 125, 235, 0.18); }
+  .type-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .type-opt { position: relative; display: block; }
+  .type-opt input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .type-opt span {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 4px;
+    border: 1px solid var(--line-strong); border-radius: 10px;
+    background: #fff; color: var(--body);
+    font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap;
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .type-opt input:checked + span { background: var(--blue-600); border-color: var(--blue-600); color: #fff; box-shadow: 0 4px 12px rgba(26, 99, 210, 0.25); }
+  .type-opt input:focus-visible + span { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+  .consent {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: 12px;
+    padding: 13px 14px; margin-bottom: 18px;
+    font-size: 13.5px; color: var(--body); line-height: 1.55;
+  }
+  .consent input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--blue-600); }
+  .consent label { cursor: pointer; word-break: keep-all; }
+  .form-err {
+    display: none; margin-bottom: 14px; padding: 11px 14px;
+    border-radius: 10px; background: #FEF0F0; border: 1px solid #F3C3C3;
+    color: #9E2424; font-size: 13.5px; font-weight: 600; line-height: 1.5;
+  }
+  .form-err.show { display: block; }
+  .form-actions .btn { width: 100%; min-height: 52px; font-size: 16px; font-weight: 800; border-radius: 12px; }
 
-  @media (min-width: 760px) {
-    .hero { padding: 58px 0 58px; }
-    .hero-in { grid-template-columns: 1.05fr 0.95fr; gap: 38px; }
-    .hero-media img { aspect-ratio: 4 / 3; }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .showcase { grid-template-columns: 1.05fr 1fr; }
-    .showcase img { height: 100%; min-height: 280px; }
-    .sticky-bar { display: none; }
-    body { padding-bottom: 20px; }
+  .quote-result { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .quote-result.show { display: block; }
+  .qr-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--blue-800); margin-bottom: 10px; }
+  .qr-head svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .qr-pre {
+    white-space: pre-wrap; word-break: break-word;
+    background: var(--blue-50); border: 1px dashed var(--line-strong); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px;
+    font-family: inherit; font-size: 14px; line-height: 1.7; color: var(--ink);
+    -webkit-user-select: text; user-select: text;
   }
-  /* Wide desktop: give the hero photo a larger column and a wider 16:10 frame */
-  @media (min-width: 1150px) {
-    .hero-in { max-width: 1180px; grid-template-columns: 1fr 1.12fr; gap: 36px; }
-    .hero-media img { aspect-ratio: 16 / 10; border-radius: 24px; }
+  .qr-btns { display: grid; gap: 10px; }
+  .qr-btns .btn { width: 100%; min-height: 50px; font-size: 15.5px; border-radius: 12px; }
+  .qr-tel { background: var(--blue-50); border-color: var(--blue-100); color: var(--blue-800); }
+  .qr-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; line-height: 1.65; word-break: keep-all; }
+
+  /* ============ Footer ============ */
+  footer { background: var(--blue-950); color: rgba(222, 235, 255, 0.8); padding: 52px 0 calc(30px + env(safe-area-inset-bottom)); }
+  .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 28px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .foot-brand { display: flex; align-items: center; gap: 12px; }
+  .foot-brand img { width: 46px; height: 46px; border-radius: 50%; background: #fff; flex-shrink: 0; }
+  .foot-brand strong { display: block; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.3; }
+  .foot-brand span { display: block; font-size: 12.5px; color: rgba(200, 220, 250, 0.78); margin-top: 2px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 40px; color: #DCEAFF; font-size: 14px; font-weight: 600; }
+  .foot-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .foot-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; padding-top: 22px; font-size: 13.5px; line-height: 1.7; }
+  .foot-info a { color: #fff; font-weight: 800; }
+  .copyright { font-size: 12.5px; color: rgba(190, 212, 245, 0.62); letter-spacing: 0.05em; }
+
+  /* ============ Floating quick buttons ============ */
+  .fab { position: fixed; right: 22px; bottom: 24px; z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .fab a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; white-space: nowrap;
+    font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fab a:active { transform: translateY(1px); }
+  .fab-call {
+    height: 56px; padding: 0 22px 0 18px; font-size: 18px; color: #fff;
+    background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 55%, var(--blue-700) 100%);
+    box-shadow: 0 10px 26px rgba(16, 64, 150, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .fab-call:hover { filter: brightness(1.06); }
+  .fab-call svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .fab-sms {
+    height: 44px; padding: 0 18px; font-size: 14.5px; color: var(--blue-800);
+    background: #fff; border: 1px solid var(--line-strong);
+    box-shadow: 0 6px 18px rgba(10, 42, 94, 0.18);
+  }
+  .fab-sms:hover { border-color: var(--blue-500); color: var(--blue-700); background: var(--blue-50); }
+  .fab-sms svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1100px) {
+    .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proc li::after { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 960px) {
+    .nav-in { gap: 8px; }
+    .brand img { width: 40px; height: 40px; }
+    .brand-txt strong { font-size: 18px; }
+    .brand-txt em { font-size: 9px; letter-spacing: 0.16em; }
+    .nav-cta { height: 40px; padding: 0 16px; font-size: 14px; }
+  }
+  @media (max-width: 720px) {
+    :root { --nav-h: 64px; }
+    section { padding: 64px 0; }
+    .hero-scroll { bottom: 124px; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head p { font-size: 15px; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .proc { grid-template-columns: 1fr; }
+    .hero-inner { padding: calc(var(--nav-h) + 24px) 20px 128px; }
+    .hero-dots { left: 10px; bottom: 18px; }
+    .form-card { padding: 24px 18px; border-radius: 18px; }
+    .f-row { grid-template-columns: 1fr; gap: 0; }
+    .type-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat strong { font-size: 26px; }
+    .band .why-grid { margin-bottom: 34px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .nav-in { padding: 0 16px; }
+    .nav-drawer a { padding: 0 20px; }
+    .hero-dots { display: none; }
+    .fab { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); gap: 8px; }
+    .hero-scroll { bottom: calc(122px + env(safe-area-inset-bottom)); }
+    .fab-call { height: 48px; padding: 0 17px 0 14px; font-size: 15px; }
+    .fab-call svg { width: 19px; height: 19px; }
+    .fab-sms { height: 38px; padding: 0 14px; font-size: 13px; }
+    footer { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+    .gal-tabs { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+    .foot-top { flex-direction: column; }
+  }
+  @media (max-width: 370px) {
+    .brand-txt em { display: none; }
+    .nav-cta { padding: 0 12px; font-size: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-slide { transition: none; }
+    .hero-slide.active img { animation: none; }
+    .hero-scroll .mouse::after { animation: none; }
+    .g-card img, .svc-photo img, .svc-card { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap head-in">
-    <div class="brand">
-      <img src="emblem.png" alt="선우 에너지 로고">
-      <div class="brand-txt">
-        <strong>선우 에너지</strong>
-        <span>강원 · 전국 태양광 시공 · 인버터 교체</span>
-      </div>
-    </div>
-    <a class="head-call" href="tel:010-2836-7771">📞 010-2836-7771</a>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="선우에너지 홈으로">
+      <img src="emblem.png" alt="선우에너지 엠블럼" width="44" height="44">
+      <span class="brand-txt"><strong>선우에너지</strong><em>SUNWOO ENERGY</em></span>
+    </a>
+    <nav class="nav-menu" aria-label="주요 메뉴">
+      <a href="#about">회사소개</a>
+      <a href="#services">사업소개</a>
+      <a href="#gallery">시공사례</a>
+      <a href="#contact">문의하기</a>
+    </nav>
+    <a class="nav-cta" href="#contact">견적문의</a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="모바일 메뉴">
+    <a href="#about">회사소개 <span>→</span></a>
+    <a href="#services">사업소개 <span>→</span></a>
+    <a href="#gallery">시공사례 <span>→</span></a>
+    <a href="#contact">문의하기 <span>→</span></a>
+    <a href="tel:010-2836-7771" class="drawer-call">전화 상담 010-2836-7771 <span>→</span></a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <span class="badge-pill">☀️ 원주 · 횡성 · 강원도 전지역 &amp; 전국 출장</span>
-      <h1>전기요금 줄이는 <em>태양광 설치</em><br>믿고 맡기는 <em>인버터 교체</em></h1>
-      <p>주택용 3kW·5kW부터 공장·축사 지붕형 20kW+, 단종·고장 난 노후 인버터 1:1 교체까지 선우 에너지가 현장에 맞춰 직접 시공합니다.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="tel:010-2836-7771">전화 상담 010-2836-7771</a>
-        <a class="btn-ghost" href="#check">간편 조건 확인하기</a>
-        <a class="btn-ghost" href="#gallery">시공 사진 보기</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <strong>3kW · 5kW · 20kW+</strong>
-          <span>주택·공장 맞춤 설계</span>
-        </div>
-        <div class="stat">
-          <strong>1:1 호환 교체</strong>
-          <span>단종·고장 인버터 진단</span>
-        </div>
-        <div class="stat">
-          <strong>강원 · 전국 출장</strong>
-          <span>신속한 현장 점검</span>
-        </div>
+<section class="hero" id="top">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active"><picture><source media="(max-width: 760px)" srcset="hero/hero-1-m.jpg"><img src="hero/hero-1.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-2-m.jpg"><img src="hero/hero-2.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
+    <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-3-m.jpg"><img src="hero/hero-3.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
+    <div class="hero-slide"><picture><source media="(max-width: 760px)" srcset="hero/hero-4-m.jpg"><img src="hero/hero-4.jpg" alt="" width="1920" height="1080" decoding="async"></picture></div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">강원 · 전국 태양광 전문 시공</p>
+    <h1>선우에너지</h1>
+    <p class="hero-sub">주택·공장·창고 태양광부터<br>인버터 교체까지 직접 시공합니다</p>
+  </div>
+  <a class="hero-scroll" href="#about" aria-label="아래로 스크롤해 회사소개 보기">
+    <span class="mouse" aria-hidden="true"></span>
+    SCROLL DOWN
+  </a>
+  <div class="hero-dots" role="group" aria-label="대문 사진 선택">
+    <button type="button" class="hero-dot active" aria-label="대문 사진 1" aria-pressed="true"></button>
+    <button type="button" class="hero-dot" aria-label="대문 사진 2" aria-pressed="false"></button>
+    <button type="button" class="hero-dot" aria-label="대문 사진 3" aria-pressed="false"></button>
+    <button type="button" class="hero-dot" aria-label="대문 사진 4" aria-pressed="false"></button>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="kicker">회사소개</span>
+      <h2>강원에서 전국까지,<br>태양광 현장을 직접 시공합니다</h2>
+      <p>선우에너지는 원주·횡성 등 강원도 전지역과 전국 현장에서 태양광 발전설비 시공과 인버터 교체를 전문으로 합니다. 주택 3kW·5kW 소형 설비부터 공장·창고·축사 지붕형, 마당·주차장 캐노피형까지 현장 조건에 맞춰 설계하고 시공합니다.</p>
+      <p>지붕 재질과 하중, 적설·풍하중, 패널 배치, 인버터와 분전반 정비까지 꼼꼼하게 챙깁니다. 직접 시공한 현장은 사진으로 기록해 홈페이지와 블로그에 꾸준히 공개하고 있습니다.</p>
+      <div class="about-cta">
+        <a class="btn btn-blue" href="#services">사업 분야 보기</a>
+        <a class="btn btn-line" href="#contact">무료 견적 문의</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img src="gallery/sunwoo-wm-b6-1.jpg" alt="공장 2개 동 지붕형 태양광 드론 시공 사례">
+    <div class="about-stats">
+      <div class="stat"><strong>408장</strong><span>직접 시공한 현장 사진</span></div>
+      <div class="stat"><strong>4개 분야</strong><span>주택·공장·캐노피·인버터</span></div>
+      <div class="stat"><strong>강원·전국</strong><span>원주·횡성 및 전국 출장 시공</span></div>
+      <div class="stat"><strong>무료</strong><span>현장 방문 견적 상담</span></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section id="services" class="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>선우 에너지 주요 시공 분야</h2>
-      <p>신규 설치부터 기존 설비 사후관리까지 한 번에 해결합니다.</p>
+      <span class="kicker">사업소개</span>
+      <h2>선우에너지 4대 사업 분야</h2>
+      <p>주택부터 공장·창고, 캐노피와 인버터 교체까지 현장 조건에 맞춰 설계하고 직접 시공합니다.</p>
     </div>
-    <div class="grid-3">
-      <article class="card">
-        <span class="card-tag">주택용 인기</span>
-        <h3>주택 태양광 3kW · 5kW</h3>
-        <p>여름·겨울 냉난방 누진 구간 부담을 줄여주는 가정용 맞춤 태양광입니다.</p>
-        <ul>
-          <li>월평균 300~400kWh 발전 (3kW 기준)</li>
-          <li>월 약 7~9만 원 전기요금 절감 효과</li>
-          <li>지붕·옥상 하중 및 음영 맞춤 배치</li>
-        </ul>
+    <div class="svc-grid">
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="gallery/sunwoo-wm-b40-55.jpg" alt="흰 모던 주택 옥상에 시공한 주택용 태양광" width="960" height="720" loading="lazy" decoding="async">
+          <span class="svc-num">01</span>
+        </div>
+        <div class="svc-body">
+          <h3>주택용 태양광</h3>
+          <p>단독·전원주택 지붕·옥상 맞춤 시공, 누수 없는 <span class="nw">방수·무타공</span> 마감</p>
+          <ul class="svc-list">
+            <li>3kW · 5kW 주택 맞춤 설계</li>
+            <li>징크·기와·슬라브 지붕별 마감</li>
+            <li>무타공 클램프·방수 처리</li>
+          </ul>
+          <div class="svc-actions">
+            <button type="button" class="btn btn-line" data-gallery="house">시공사례 보기</button>
+            <button type="button" class="btn btn-blue" data-inquiry="home">문의하기</button>
+          </div>
+        </div>
       </article>
-      <article class="card">
-        <span class="card-tag">핵심 전문</span>
-        <h3>노후 · 단종 인버터 교체</h3>
-        <p>제조사가 철수했거나 에러코드가 반복되는 인버터를 정확히 진단해 교체합니다.</p>
-        <ul>
-          <li>에러코드 사진만 보내주셔도 1차 진단</li>
-          <li>구형 설비와 호환되는 1:1 교체 시공</li>
-          <li>절연저항·배선·차단기 안전 점검 포함</li>
-        </ul>
+
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="gallery/sunwoo-wm-b6-1.jpg" alt="공장 2개 동 지붕형 태양광 드론 시공 사례" width="1000" height="562" loading="lazy" decoding="async">
+          <span class="svc-num">02</span>
+        </div>
+        <div class="svc-body">
+          <h3>공장·창고 지붕형</h3>
+          <p>대형 판넬 지붕 맞춤 구조물·안전 사다리, 유휴 지붕 활용</p>
+          <ul class="svc-list">
+            <li>20kW 이상 중대형 지붕 설계·시공</li>
+            <li>판넬 지붕 맞춤 철골 구조물</li>
+            <li>안전 사다리·접근 동선 포함</li>
+          </ul>
+          <div class="svc-actions">
+            <button type="button" class="btn btn-line" data-gallery="factory">시공사례 보기</button>
+            <button type="button" class="btn btn-blue" data-inquiry="factory">문의하기</button>
+          </div>
+        </div>
       </article>
-      <article class="card">
-        <span class="card-tag">상업 · 공장</span>
-        <h3>공장 · 축사 지붕형 태양광</h3>
-        <p>2027년 보조금·고정가격 계약 확대에 맞춰 유휴 지붕을 수익 자산으로 바꿉니다.</p>
-        <ul>
-          <li>20kW ~ 중대형 지붕 설비 설계·시공</li>
-          <li>자가소비 및 잉여전력 판매 구조 검토</li>
-          <li>지역 적설·풍하중 고려한 구조물 시공</li>
-        </ul>
+
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="gallery/sunwoo-wm-b37-1.jpg" alt="자갈 마당에 세운 독립형 캐노피 태양광" width="2048" height="1536" loading="lazy" decoding="async">
+          <span class="svc-num">03</span>
+        </div>
+        <div class="svc-body">
+          <h3>캐노피·독립형</h3>
+          <p>마당·주차장·텃밭 위 철골 캐노피, 지붕 타공 없이 그늘막 겸용</p>
+          <ul class="svc-list">
+            <li>마당·주차장·텃밭 위 철골 캐노피</li>
+            <li>건물 지붕 타공 없는 독립 구조</li>
+            <li>여름철 그늘막으로 겸용</li>
+          </ul>
+          <div class="svc-actions">
+            <button type="button" class="btn btn-line" data-gallery="house">시공사례 보기</button>
+            <button type="button" class="btn btn-blue" data-inquiry="canopy">문의하기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div class="svc-photo">
+          <img src="gallery/sunwoo-wm-b39-21.jpg" alt="HD현대 H125 인버터 3대와 스테인리스 접속반" width="4000" height="3000" loading="lazy" decoding="async">
+          <span class="svc-num">04</span>
+        </div>
+        <div class="svc-body">
+          <h3>인버터 교체·관리</h3>
+          <p>HD현대·솔라이저 인버터 신설·교체 및 분전반·차단기 정비</p>
+          <ul class="svc-list">
+            <li>HD현대 · 솔라이저 인버터 신설·교체</li>
+            <li>단종·고장 인버터 1:1 호환 교체</li>
+            <li>분전반·차단기·접지 정비</li>
+          </ul>
+          <div class="svc-actions">
+            <button type="button" class="btn btn-line" data-gallery="equip">시공사례 보기</button>
+            <button type="button" class="btn btn-blue" data-inquiry="inverter">문의하기</button>
+          </div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="gallery" style="padding-top: 10px;">
+<section class="band" id="why" aria-labelledby="why-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2>실제 시공 사진 갤러리</h2>
-      <p>선우 에너지가 직접 시공한 주택·공장 태양광과 인버터 교체 현장을 사진으로 모았습니다.</p>
+      <span class="kicker">선우에너지의 강점</span>
+      <h2 id="why-title">설계부터 시공·사후관리까지<br>한 번에 책임집니다</h2>
+      <p>주택 소형 설비부터 공장·창고 대형 지붕까지, 현장에 맞는 태양광을 직접 시공합니다.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+        <h3>현장 맞춤 설계</h3>
+        <p>지붕 재질과 하중, 음영을 살펴 가장 효과적인 패널 배치로 설계합니다.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>직접 시공</h3>
+        <p>주택 3kW부터 공장·창고 대형 지붕까지 현장에서 직접 시공합니다.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>누수 없는 마감</h3>
+        <p>무타공 클램프와 방수 마감, 안전 사다리·접지까지 꼼꼼하게 챙깁니다.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>인버터·사후관리</h3>
+        <p>HD현대·솔라이저 인버터 교체와 분전반 정비, 사후 점검까지 이어갑니다.</p>
+      </div>
+    </div>
+    <div class="proc-head">
+      <h3>시공 프로세스</h3>
+      <span>상담부터 사후관리까지 4단계로 진행됩니다</span>
+    </div>
+    <ol class="proc">
+      <li>
+        <span class="num">STEP 01</span>
+        <strong>상담 · 현장 방문</strong>
+        <small>전화·문자로 현장 상황을 확인하고 무료 방문 일정을 잡습니다.</small>
+      </li>
+      <li>
+        <span class="num">STEP 02</span>
+        <strong>설계 · 견적 안내</strong>
+        <small>지붕 구조와 하중·음영을 살펴 최적 배치와 견적을 안내합니다.</small>
+      </li>
+      <li>
+        <span class="num">STEP 03</span>
+        <strong>안전 시공</strong>
+        <small>구조물·패널·인버터·분전반을 현장에 맞춰 시공합니다.</small>
+      </li>
+      <li>
+        <span class="num">STEP 04</span>
+        <strong>검사 · 사후관리</strong>
+        <small>발전 상태와 차단기·접지를 점검하고 이상 시 신속히 대응합니다.</small>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">시공사례</span>
+      <h2>실제 시공 현장 갤러리</h2>
+      <p>선우에너지가 직접 시공한 주택·공장 태양광과 인버터 교체 현장을 사진으로 모았습니다.</p>
     </div>
     <div class="gal-tabs" id="gal-tabs" role="tablist" aria-label="시공 사례 분류"></div>
     <div class="gal-grid" id="gal-grid"></div>
@@ -871,51 +954,74 @@
   </div>
 </section>
 
-<section id="check" class="alt" style="padding-top: 10px;">
-  <div class="wrap">
-    <div class="calc-box">
-      <h2>우리 집·현장에 맞는 상담 포인트 확인</h2>
-      <p class="sub">해당하는 항목을 눌러보시면 전화 전 체크사항을 바로 정리해 드립니다.</p>
-
-      <div class="opt-group">
-        <span class="opt-label">1. 어떤 작업이 필요하신가요?</span>
-        <div class="chips" id="service-chips">
-          <button type="button" class="chip active" data-val="home3">주택 태양광 3kW</button>
-          <button type="button" class="chip" data-val="home5">주택 태양광 5kW</button>
-          <button type="button" class="chip" data-val="inv">노후 인버터 교체·수리</button>
-          <button type="button" class="chip" data-val="biz">공장·축사 지붕형(20kW+)</button>
-        </div>
-      </div>
-
-      <div class="opt-group">
-        <span class="opt-label">2. 설치(점검) 지역</span>
-        <div class="chips" id="region-chips">
-          <button type="button" class="chip active" data-val="강원(원주·횡성 등)">원주 · 횡성 · 강원도</button>
-          <button type="button" class="chip" data-val="기타 전국">기타 전국 지역</button>
-        </div>
-      </div>
-
-      <div class="calc-result" id="calc-result">
-        <strong>주택 태양광 3kW · 강원(원주·횡성 등) 안내</strong>
-        <p>4인 가구 기준 월 300~400kWh 발전으로 월 7~9만 원 전기요금 절감이 가능해요. 지붕 재질(슬라브·징크·기와)만 알려주시면 바로 견적 상담해 드립니다.</p>
-        <div class="cta-row">
-          <a class="btn-primary" href="tel:010-2836-7771">선우에너지에게 바로 전화하기</a>
-          <a class="btn-ghost" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">시공 사례 블로그 보기</a>
-        </div>
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="kicker">문의하기</span>
+      <h2>태양광 무료 견적 문의</h2>
+      <p>성함과 연락처, 설치 지역만 남겨주시면 확인 후 바로 연락드립니다. 현장 방문 견적은 무료이며, 원주·횡성 등 강원도 전지역과 전국 출장 상담이 가능합니다.</p>
+      <div class="contact-cards">
+        <a class="ccard" href="tel:010-2836-7771">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span><small>전화 상담</small><strong>010-2836-7771</strong></span>
+        </a>
+        <a class="ccard" href="sms:01028367771">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span><small>문자 견적 문의</small><strong>010-2836-7771</strong></span>
+        </a>
+        <a class="ccard" href="mailto:jaekyun8984@gmail.com">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <span><small>이메일</small><strong>jaekyun8984@gmail.com</strong></span>
+        </a>
       </div>
     </div>
-  </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <div class="showcase">
-      <img src="factory.png" alt="상업용 지붕 태양광 시공 사례">
-      <div class="showcase-body">
-        <span class="card-tag">시공 사례 · 블로그 연동</span>
-        <h3>실제 시공 현장과 소식은 블로그에서 확인하세요</h3>
-        <p>원주·횡성·강원도 전지역 인버터 교체 현장 사진과 2027년 태양광 지원사업 소식을 네이버 블로그에 꾸준히 올리고 있습니다.</p>
-        <a class="btn-primary btn-navy" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">선우 에너지 네이버 블로그 열기 →</a>
+    <div class="form-card">
+      <h3>견적 문의 보내기</h3>
+      <p class="form-sub">작성하신 내용을 문자나 이메일로 바로 보내실 수 있게 정리해 드립니다.</p>
+      <form id="quote-form" novalidate>
+        <div class="form-err" id="form-err" role="alert"></div>
+        <div class="f-row">
+          <div class="field">
+            <label for="f-name">성함 <span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" maxlength="30" placeholder="예: 홍길동">
+          </div>
+          <div class="field">
+            <label for="f-phone">연락처 <span class="req">*</span></label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-region">설치지역 / 주소 <span class="req">*</span></label>
+          <input type="text" id="f-region" name="region" maxlength="80" placeholder="예: 강원 원주시 OO동, 단독주택 지붕">
+        </div>
+        <div class="field">
+          <span class="flabel" id="qtype-label">설치유형 <span class="req">*</span></span>
+          <div class="type-opts" role="radiogroup" aria-labelledby="qtype-label">
+            <label class="type-opt"><input type="radio" name="qtype" value="home"><span>주택용</span></label>
+            <label class="type-opt"><input type="radio" name="qtype" value="factory"><span>공장·창고</span></label>
+            <label class="type-opt"><input type="radio" name="qtype" value="canopy"><span>캐노피</span></label>
+            <label class="type-opt"><input type="radio" name="qtype" value="inverter"><span>인버터 교체</span></label>
+          </div>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="f-agree" name="agree">
+          <label for="f-agree">개인정보 수집·이용에 동의합니다. (입력하신 성함·연락처·지역은 견적 상담 목적으로만 사용합니다.)</label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-blue">무료 견적 문의하기</button>
+        </div>
+      </form>
+
+      <div class="quote-result" id="quote-result" aria-live="polite">
+        <p class="qr-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>문의 내용이 준비되었습니다</p>
+        <pre class="qr-pre" id="qr-text"></pre>
+        <div class="qr-btns">
+          <a class="btn btn-blue" id="qr-sms" href="sms:01028367771">문자로 보내기</a>
+          <a class="btn btn-line" id="qr-mail" href="mailto:jaekyun8984@gmail.com">이메일로 보내기</a>
+          <a class="btn btn-line qr-tel" href="tel:010-2836-7771">전화로 바로 상담 · 010-2836-7771</a>
+        </div>
+        <p class="qr-note">버튼을 누르면 위 내용이 문자·메일 앱에 채워집니다. 전송해 주시면 확인 후 연락드리겠습니다. 내용을 바꾸려면 위 입력칸을 수정한 뒤 다시 눌러주세요.</p>
       </div>
     </div>
   </div>
@@ -923,9 +1029,24 @@
 
 <footer>
   <div class="wrap">
-    <strong>선우 에너지</strong><br>
-    상담·출장 문의 : 010-2836-7771 · 강원도 전지역 및 전국 시공<br>
-    © SUNWOO ENERGY
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="emblem.png" alt="선우에너지 엠블럼" width="46" height="46">
+        <div>
+          <strong>선우에너지</strong>
+          <span>강원 · 전국 태양광 설치 · 인버터 교체</span>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="선우에너지 채널">
+        <a href="https://blog.naver.com/sw-energy7771" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="https://www.youtube.com/@sunwooenergy" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://www.instagram.com/sunwooenergy/" target="_blank" rel="noopener">인스타그램</a>
+      </nav>
+    </div>
+    <div class="foot-info">
+      <div>상담·출장 문의 <a href="tel:010-2836-7771">010-2836-7771</a> · 강원도 전지역 및 전국 시공</div>
+      <div class="copyright">© SUNWOO ENERGY. All rights reserved.</div>
+    </div>
   </div>
 </footer>
 
@@ -945,9 +1066,15 @@
   </div>
 </div>
 
-<div class="sticky-bar">
-  <a class="sb-call" href="tel:010-2836-7771">📞 전화 상담</a>
-  <a class="sb-blog" href="https://blog.naver.com/aij1981" target="_blank" rel="noopener">📝 블로그 보기</a>
+<div class="fab" aria-label="빠른 문의">
+  <a class="fab-call" href="tel:010-2836-7771">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    010-2836-7771
+  </a>
+  <a class="fab-sms" href="sms:01028367771">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    문자 견적 문의
+  </a>
 </div>
 
 <script>const GALLERY_CATS = [
@@ -1526,59 +1653,139 @@ const GALLERY = [
     }
   }, { passive: true });
 
+    document.addEventListener("sunwoo:gallery", e => applyFilter(e.detail));
   applyFilter("house");
 })();
 </script>
 
 <script>
-  const infoMap = {
-    home3: {
-      title: "주택 태양광 3kW",
-      desc: "4인 가구 기준 월 300~400kWh 발전으로 월 7~9만 원 전기요금 절감이 가능해요. 지붕 재질(슬라브·징크·기와)만 알려주시면 바로 견적 상담해 드립니다."
-    },
-    home5: {
-      title: "주택 태양광 5kW",
-      desc: "전기차 충전이나 난방기·가전 사용량이 많은 단독주택에 추천드려요. 넉넉한 발전량으로 누진세 걱정을 크게 덜 수 있습니다."
-    },
-    inv: {
-      title: "노후 인버터 교체 · 수리",
-      desc: "인버터 화면에 뜬 에러코드나 제조사 명판 사진을 찍어 문자로 보내주시면 원격으로 1차 확인 후 1:1 호환 교체 견적을 바로 안내해 드려요."
-    },
-    biz: {
-      title: "공장 · 축사 지붕형(20kW+)",
-      desc: "2027년 건물·산단 태양광 금융지원 확대 및 20년 고정가격 계약 제도에 맞춰 지붕 구조·한전 계통 여건까지 꼼꼼히 검토해 드립니다."
-    }
-  };
+(function () {
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var nav = document.getElementById("nav");
+  var burger = document.getElementById("nav-burger");
+  var drawer = document.getElementById("nav-drawer");
 
-  let curService = "home3";
-  let curRegion = "강원(원주·횡성 등)";
-
-  function render() {
-    const item = infoMap[curService];
-    const box = document.getElementById("calc-result");
-    box.querySelector("strong").textContent = `${item.title} · ${curRegion} 안내`;
-    box.querySelector("p").textContent = item.desc;
+  /* Sticky nav: transparent on hero, white once scrolled */
+  function onScroll() {
+    nav.classList.toggle("solid", (window.scrollY || window.pageYOffset || 0) > 40);
   }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  document.querySelectorAll("#service-chips .chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#service-chips .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curService = btn.dataset.val;
-      render();
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  }
+  burger.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpen(!nav.classList.contains("open"));
+  });
+  drawer.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setOpen(false); });
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  /* Service cards: jump to the matching gallery tab / preselect inquiry type */
+  function scrollToEl(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  document.querySelectorAll("[data-gallery]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.dispatchEvent(new CustomEvent("sunwoo:gallery", { detail: b.getAttribute("data-gallery") }));
+      scrollToEl(document.getElementById("gallery"));
+    });
+  });
+  document.querySelectorAll("[data-inquiry]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var type = b.getAttribute("data-inquiry");
+      var radio = document.querySelector('input[name="qtype"][value="' + type + '"]');
+      if (radio) radio.checked = true;
+      scrollToEl(document.getElementById("contact"));
+      setTimeout(function () {
+        var n = document.getElementById("f-name");
+        if (n) n.focus({ preventScroll: true });
+      }, reduce ? 0 : 500);
     });
   });
 
-  document.querySelectorAll("#region-chips .chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#region-chips .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curRegion = btn.dataset.val;
-      render();
+  /* Hero slideshow */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dot"));
+  var cur = 0, timer = null;
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle("active", k === cur);
+      d.setAttribute("aria-pressed", k === cur ? "true" : "false");
     });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    if (reduce || slides.length < 2) return;
+    stop();
+    timer = setInterval(function () {
+      if (!document.hidden) show(cur + 1);
+    }, 5600);
+  }
+  dots.forEach(function (d, k) {
+    d.addEventListener("click", function () { show(k); stop(); start(); });
   });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
+  start();
 
-  render();
+  /* Quote form: compose the message, then hand off to SMS / e-mail / phone */
+  var TYPE_LABEL = {
+    home: "주택용 태양광",
+    factory: "공장·창고 지붕형",
+    canopy: "캐노피·독립형",
+    inverter: "인버터 교체·관리"
+  };
+  var form = document.getElementById("quote-form");
+  var err = document.getElementById("form-err");
+  var res = document.getElementById("quote-result");
+  var pre = document.getElementById("qr-text");
+  var smsA = document.getElementById("qr-sms");
+  var mailA = document.getElementById("qr-mail");
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = val("f-name"), phone = val("f-phone"), region = val("f-region");
+    var tEl = document.querySelector('input[name="qtype"]:checked');
+    var type = tEl ? tEl.value : "";
+    var agree = document.getElementById("f-agree").checked;
+    var miss = [];
+    if (!name) miss.push("성함");
+    if (!phone || phone.replace(/[^0-9]/g, "").length < 9) miss.push("연락처");
+    if (!region) miss.push("설치지역/주소");
+    if (!type) miss.push("설치유형");
+    if (!agree) miss.push("개인정보 수집·이용 동의");
+    if (miss.length) {
+      err.textContent = "아래 항목을 확인해 주세요: " + miss.join(", ");
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+    err.textContent = "";
+    var typeLabel = TYPE_LABEL[type] || type;
+    var msg = "[선우에너지 태양광 무료 견적 문의]\n성함: " + name + "\n연락처: " + phone + "\n설치지역/주소: " + region + "\n설치유형: " + typeLabel;
+    pre.textContent = msg;
+    smsA.href = "sms:01028367771?&body=" + encodeURIComponent(msg);
+    mailA.href = "mailto:jaekyun8984@gmail.com?subject=" + encodeURIComponent("[선우에너지 견적 문의] " + typeLabel + " - " + name) + "&body=" + encodeURIComponent(msg);
+    res.classList.add("show");
+    res.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  });
+  form.addEventListener("input", function () {
+    if (err.classList.contains("show")) { err.classList.remove("show"); err.textContent = ""; }
+  });
+})();
 </script>
 </body>
 </html>
