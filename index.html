@@ -23,7 +23,7 @@
   /*
     Look: Blue & White Solar — full-screen drone hero + transparent navigation in the
     style of laelenergy.com, blue/white palette, centered section headings.
-    Structure: nav -> hero slideshow -> about -> 4 services -> strengths/process band
+    Structure: nav -> hero slideshow -> about -> 3 services -> strengths/process band
     -> gallery (408 photos, 3 tabs, 12 + more, lightbox) -> quote form -> footer.
   */
   :root {
@@ -339,7 +339,7 @@
 
   /* ============ Services ============ */
   .services { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .svc-card {
     display: flex; flex-direction: column;
     background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
@@ -570,7 +570,7 @@
   }
   .field input::placeholder { color: #8D9EB5; }
   .field input:focus { outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(46, 125, 235, 0.18); }
-  .type-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .type-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .type-opt { position: relative; display: block; }
   .type-opt input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
   .type-opt span {
@@ -683,7 +683,8 @@
     .hero-dots { left: 10px; bottom: 18px; }
     .form-card { padding: 24px 18px; border-radius: 18px; }
     .f-row { grid-template-columns: 1fr; gap: 0; }
-    .type-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .type-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .type-opt span { padding: 0 2px; font-size: 13.5px; }
     .stat strong { font-size: 26px; }
     .band .why-grid { margin-bottom: 34px; }
   }
@@ -704,6 +705,7 @@
   @media (max-width: 370px) {
     .brand-txt em { display: none; }
     .nav-cta { padding: 0 12px; font-size: 13px; }
+    .type-opt span { font-size: 12.5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -782,7 +784,7 @@
     </div>
     <div class="about-stats">
       <div class="stat"><strong>408장</strong><span>직접 시공한 현장 사진</span></div>
-      <div class="stat"><strong>4개 분야</strong><span>주택·공장·캐노피·인버터</span></div>
+      <div class="stat"><strong>3개 분야</strong><span>주택·공장·인버터 교체</span></div>
       <div class="stat"><strong>강원·전국</strong><span>원주·횡성 및 전국 출장 시공</span></div>
       <div class="stat"><strong>무료</strong><span>현장 방문 견적 상담</span></div>
     </div>
@@ -793,8 +795,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">사업소개</span>
-      <h2>선우에너지 4대 사업 분야</h2>
-      <p>주택부터 공장·창고, 캐노피와 인버터 교체까지 현장 조건에 맞춰 설계하고 직접 시공합니다.</p>
+      <h2>선우에너지 3대 사업 분야</h2>
+      <p>주택·캐노피부터 공장·창고, 인버터 교체까지 현장 조건에 맞춰 설계하고 직접 시공합니다.</p>
     </div>
     <div class="svc-grid">
       <article class="svc-card">
@@ -804,10 +806,10 @@
         </div>
         <div class="svc-body">
           <h3>주택용 태양광</h3>
-          <p>단독·전원주택 지붕·옥상 맞춤 시공, 누수 없는 <span class="nw">방수·무타공</span> 마감</p>
+          <p>단독·전원주택 지붕·옥상부터 마당 캐노피까지, 누수 없는 맞춤 시공</p>
           <ul class="svc-list">
-            <li>3kW · 5kW 주택 맞춤 설계</li>
-            <li>징크·기와·슬라브 지붕별 마감</li>
+            <li>3kW·5kW 주택 맞춤 설계</li>
+            <li>징크·기와·슬라브·캐노피 시공</li>
             <li>무타공 클램프·방수 처리</li>
           </ul>
           <div class="svc-actions">
@@ -839,28 +841,8 @@
 
       <article class="svc-card">
         <div class="svc-photo">
-          <img src="gallery/sunwoo-wm-b37-1.jpg" alt="자갈 마당에 세운 독립형 캐노피 태양광" width="2048" height="1536" loading="lazy" decoding="async">
-          <span class="svc-num">03</span>
-        </div>
-        <div class="svc-body">
-          <h3>캐노피·독립형</h3>
-          <p>마당·주차장·텃밭 위 철골 캐노피, 지붕 타공 없이 그늘막 겸용</p>
-          <ul class="svc-list">
-            <li>마당·주차장·텃밭 위 철골 캐노피</li>
-            <li>건물 지붕 타공 없는 독립 구조</li>
-            <li>여름철 그늘막으로 겸용</li>
-          </ul>
-          <div class="svc-actions">
-            <button type="button" class="btn btn-line" data-gallery="house">시공사례 보기</button>
-            <button type="button" class="btn btn-blue" data-inquiry="canopy">문의하기</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="svc-card">
-        <div class="svc-photo">
           <img src="gallery/sunwoo-wm-b39-21.jpg" alt="HD현대 H125 인버터 3대와 스테인리스 접속반" width="4000" height="3000" loading="lazy" decoding="async">
-          <span class="svc-num">04</span>
+          <span class="svc-num">03</span>
         </div>
         <div class="svc-body">
           <h3>인버터 교체·관리</h3>
@@ -1000,7 +982,6 @@
           <div class="type-opts" role="radiogroup" aria-labelledby="qtype-label">
             <label class="type-opt"><input type="radio" name="qtype" value="home"><span>주택용</span></label>
             <label class="type-opt"><input type="radio" name="qtype" value="factory"><span>공장·창고</span></label>
-            <label class="type-opt"><input type="radio" name="qtype" value="canopy"><span>캐노피</span></label>
             <label class="type-opt"><input type="radio" name="qtype" value="inverter"><span>인버터 교체</span></label>
           </div>
         </div>
@@ -1745,7 +1726,6 @@ const GALLERY = [
   var TYPE_LABEL = {
     home: "주택용 태양광",
     factory: "공장·창고 지붕형",
-    canopy: "캐노피·독립형",
     inverter: "인버터 교체·관리"
   };
   var form = document.getElementById("quote-form");
